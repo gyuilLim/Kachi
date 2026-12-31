@@ -10,7 +10,7 @@ export default function ProjectResearch({ repo }: {
     const { state, connection, error, busy, loading, act, reconnect } = useResearchAgent(repo);
     const run = state?.run;
     const active = !!run && activeStatuses.has(run.status);
-    const translated = getLanguage() !== 'en' || state?.localization?.status === 'completed';
+    const translated = getLanguage() === 'ko' || state?.localization?.status === 'completed';
     const result = translated ? run?.result : null;
     return <section className="project-research" aria-label={t("{0} 최근 반응 조사", repo)}>
     <div className="research-heading"><div><span className="research-eyebrow">LAST30DAYS</span><h3>{t("최근 30일, 무슨 이야기가 나왔을까?")}</h3></div>
@@ -20,7 +20,7 @@ export default function ProjectResearch({ repo }: {
     </div>
     {tNode(!run && <p className="research-muted">{t("최근 변화, 실제 사용 후기, 한계를 찾아 한국어로 정리해요. 첫 조사는 몇 분 걸릴 수 있어요.")}</p>)}
     {tNode(run && <ResearchSteps run={run}/>)}
-    <div aria-live="polite" className="research-progress">{tNode(loading ? t("저장한 조사 확인 중…") : active ? <><LoaderCircle size={16} className="spin"/><span>{tNode(translated ? run.stage : getLanguage() === 'en' ? 'Updating research status…' : run.stage)}</span></> : run ? <span>{tNode(translated ? run.stage : getLanguage() === 'en' ? 'Updating research status…' : run.stage)} · {tNode(date(run.updatedAt))}</span> : null)}</div>
+    <div aria-live="polite" className="research-progress">{tNode(loading ? t("저장한 조사 확인 중…") : active ? <><LoaderCircle size={16} className="spin"/><span>{tNode(translated ? run.stage : t('조사 중…'))}</span></> : run ? <span>{tNode(translated ? run.stage : t('조사 중…'))} · {tNode(date(run.updatedAt))}</span> : null)}</div>
     {tNode(active && connection === 'live' && <span className="research-connection">{t("실시간 연결됨")}</span>)}
     {tNode((connection === 'reconnecting' || connection === 'offline') && <div className="research-reconnect" role="status"><span>{tNode(connection === 'reconnecting' ? t("연결을 복구하고 있어요. 조사는 서버에서 계속 진행돼요.") : t("실시간 연결이 끊겼어요. 다시 연결해 진행 상태를 확인해주세요."))}</span><button onClick={reconnect}>{t("다시 연결")}</button></div>)}
     {tNode((error || run?.error || state?.reason) && <p className="research-message" role="alert">{tNode(error || (translated ? run?.error || state?.reason : 'Research status is being translated.'))}</p>)}

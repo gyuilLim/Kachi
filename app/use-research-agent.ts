@@ -40,7 +40,7 @@ export function useResearchAgent(repo: string) {
                     onStateChanged: ({ state: snapshot }) => {
                         const next = snapshot as ResearchState;
                         if (valid() && typeof next.available === 'boolean' && 'run' in next && (!next.run || next.run.repo.toLowerCase() === repo.toLowerCase())) {
-                            setState(getLanguage() === 'en' ? { ...next, localization: { language: 'en', status: 'pending' } } : next);
+                            setState(getLanguage() !== 'ko' ? { ...next, localization: { language: getLanguage(), status: 'pending' } } : next);
                             setLoading(false);
                         }
                     },
@@ -79,7 +79,7 @@ export function useResearchAgent(repo: string) {
         return () => { disposed = true; clearTimeout(timer); agentRef.current?.abortRun(); document.removeEventListener('visibilitychange', visible); };
     }, [repo, revision]);
     useEffect(() => {
-        if (getLanguage() !== 'en' || !state) return;
+        if (getLanguage() === 'ko' || !state) return;
         const abort = new AbortController(); let timer: ReturnType<typeof setTimeout>;
         async function localized() {
             try {
@@ -105,7 +105,7 @@ export function useResearchAgent(repo: string) {
             if (!response.ok)
                 throw new Error(next.error || t("조사 요청을 처리하지 못했어요."));
             if (mounted.current) {
-                setState(getLanguage() === 'en' ? { ...next, localization: { language: 'en', status: 'pending' } } : next);
+                setState(getLanguage() !== 'ko' ? { ...next, localization: { language: getLanguage(), status: 'pending' } } : next);
                 setLoading(false);
             }
         }

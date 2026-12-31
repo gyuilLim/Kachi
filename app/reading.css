@@ -269,3 +269,9 @@
 .cp-translation-gate>p:not(.cp-status) { color:var(--cp-muted); line-height:1.7; }
 @media(max-width:600px) { .cp-language-control { position:absolute; top:2px; right:126px; } .cp-language-control select { width:88px; } }
 @media(max-width:600px) { .simple-shell .simple-header nav { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+@media (max-width:600px) {
+  html:not(:lang(ko)):not(:lang(en)) .cp-saved-link > span { display:none; }
+  html:not(:lang(ko)):not(:lang(en)) .cp-language-control { right:92px; }
+  html:not(:lang(ko)):not(:lang(en)) .cp-language-control select { width:108px; max-width:108px; }
+}

@@ -1,3 +1,4 @@
+import { languageOf, type Language } from '../i18n/languages.ts';
 import { z } from 'zod';
 import type { SaveInput } from './types.ts';
 
@@ -17,7 +18,7 @@ const status = z.enum(['pending', 'completed', 'failed']);
 const coverage = z.enum(['article', 'feed']);
 const image = z.object({ url: z.string().regex(/^\/api\/image\?id=[a-f0-9]{40}$/), sourceUrl: url, sourceName: short, kind: z.enum(['readme', 'article', 'model-card', 'paper']), width: z.number().int().positive(), height: z.number().int().positive() });
 const localizedEmphasis = z.object({ status, texts: z.array(z.object({ text, phrases: z.array(short).max(30) })).max(80) });
-const localization = z.object({ language: z.enum(['ko','en']), status, original: z.record(z.string().max(160), text).refine(v => Object.keys(v).length <= 600).optional(), originalEmphasis: localizedEmphasis.optional() });
+const localization = z.object({ language: z.custom<Language>(value => value === languageOf(value)), status, original: z.record(z.string().max(160), text).refine(v => Object.keys(v).length <= 600).optional(), originalEmphasis: localizedEmphasis.optional() });
 const illustrated = { localization: localization.optional(), image: image.nullable().optional(), imageStatus: z.enum(['pending', 'ready', 'missing', 'failed']).optional(), emphasis: z.object({ status, texts: z.array(z.object({ text, phrases: z.array(short).max(30) })).max(80) }).optional() };
 const claim = z.object({ text, sourceIds: ids });
 const readme = z.object({ sufficient: z.boolean(), shortText: optionalText, overview: claim.nullable(), useCase: claim.nullable(), features: z.array(claim).max(10), workflow: claim.nullable(), examples: z.array(claim).max(10), requirements: z.array(claim).max(10), caveats: z.array(claim).max(10), sources: z.array(z.object({ id, title: short, text: text.transform(() => ''), url })).max(40), sha: short, checkedAt: date, truncated: z.boolean() });

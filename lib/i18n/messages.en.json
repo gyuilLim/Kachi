@@ -264,7 +264,7 @@
   "읽을 AI 이슈 선택": "Select an AI topic to read",
   "임베딩 데이터": "Embedding data",
   "입력": "Input",
-  "입력 내용을 확인해주세요.": "Check your input.",
+  "입력 내용을 확인해주세요.": "Please check the input.",
   "입력 데이터": "Input data",
   "입력 형식이 올바르지 않아요.": "Invalid input format.",
   "입력이 너무 길어요.": "Input is too long.",
@@ -476,5 +476,15 @@
   "뉴스 제목만 확인": "Headline only",
   "논문 초록 확인": "Abstract reviewed",
   "저장소 설명 확인": "Repository description reviewed",
-  "날짜는 저장소 활동 시점이며 새 버전 출시를 뜻하지 않아요.": "The date reflects repository activity, not a new release."
+  "날짜는 저장소 활동 시점이며 새 버전 출시를 뜻하지 않아요.": "The date reflects repository activity, not a new release.",
+  "언어": "Language",
+  "번역 준비 중": "Preparing translation…",
+  "번역 지연": "Translation delayed.",
+  "원문 보기": "Read source",
+  "조사 중…": "Updating research status…",
+  "News Briefing": "News Briefing",
+  "Model Updates": "Model Updates",
+  "AI Briefing": "AI Briefing",
+  "저장한 항목을 찾지 못했어요.": "The saved item was not found.",
+  "요청을 처리하지 못했어요.": "Could not complete your request."
 }

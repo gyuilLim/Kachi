@@ -1,4 +1,5 @@
-import englishMessages from '../i18n/messages.en.json' with { type: 'json' };
+import { message } from '../i18n/catalog.ts';
+import { languageOf } from '../i18n/languages.ts';
 
 export class HttpError extends Error {
   status: number;
@@ -16,11 +17,14 @@ export function json(data: unknown, status = 200) {
   return Response.json(data, { status, headers: { 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' } });
 }
 export function failure(error: unknown, request?: Request) {
-  const english = request && new URL(request.url).searchParams.get('lang') === 'en';
-  if (error instanceof HttpError) return json({ error: english ? (englishMessages as Record<string,string>)[error.message] || 'The request could not be completed. Please try again.' : error.message }, error.status);
-  if (error instanceof Error && error.name === 'ZodError') return json({ error: english ? 'Please check the input.' : '입력 내용을 확인해주세요.' }, 400);
-  console.error('Kachi request failed:', error instanceof Error ? error.message : 'unknown error');
-  return json({ error: english ? 'The request could not be completed. Your saved data is preserved.' : '요청을 처리하지 못했어요. 저장된 데이터는 유지돼요.' }, 500);
+  const language = languageOf(request && new URL(request.url).searchParams.get('lang'));
+  if (error instanceof HttpError) {
+    const translated = message(language, error.message);
+    return json({ error: language !== 'ko' && translated === error.message ? message(language, '요청을 처리하지 못했어요.') : translated }, error.status);
+  }
+  if (error instanceof Error && error.name === 'ZodError') return json({ error: message(language, '입력 내용을 확인해주세요.') }, 400);
+  console.error('Kachi request failed:', error instanceof Error ? error.name : 'unknown error');
+  return json({ error: message(language, '요청을 처리하지 못했어요.') }, 500);
 }
 export async function body(request: Request) {
   const raw = await request.text(); if (raw.length > 24_000) throw new HttpError(413, '입력이 너무 길어요.');

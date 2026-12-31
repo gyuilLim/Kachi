@@ -66,3 +66,22 @@ test('UI messages preserve parameters and API locale while leaving external URLs
   setUiLanguage('ko'); assert.equal(t('까치'), '까치'); assert.equal(t('Trending {0}위', 12), 'Trending 12위');
   assert.equal(requestLanguage(new Request('http://localhost/api/news?lang=en')), 'en'); assert.equal(requestLanguage(new Request('http://localhost/api/news')), 'ko');
 });
+
+test('concurrent languages keep separate translations and restore the same saved source', () => fixture(async () => {
+  const labels = { en: 'Overview', 'zh-CN': '项目概览', 'zh-TW': '專案概覽', ja: '概要', fr: 'Résumé', es: 'Resumen', de: 'Überblick', pt: 'Resumo', tr: 'Özet' };
+  const targets = Object.keys(labels) as (keyof typeof labels)[];
+  const service = new ContentTranslations(async (entries, _signal, language) => {
+    assert.notEqual(language, 'ko');
+    return { translations: entries.map(({ id }) => ({ id, text: language === 'ko' ? '' : labels[language], phrases: [] })) };
+  });
+  const original = source();
+  for (const language of targets) service.annotate(original, language);
+  await service.idle();
+  for (const language of targets) {
+    const translated = service.annotate(original, language);
+    assert.equal(translated.title, labels[language]);
+    assert.deepEqual(restoreContent(translated), original);
+    assert.equal(requestLanguage(new Request('http://localhost/api/saved?lang=' + language)), language);
+  }
+  await service.shutdown();
+}));

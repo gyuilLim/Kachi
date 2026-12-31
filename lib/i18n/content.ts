@@ -1,4 +1,5 @@
-export type Language = 'ko' | 'en';
+import type { Language } from './languages.ts';
+export type { Language } from './languages.ts';
 export interface ContentLocalization {
   language: Language;
   status: 'pending' | 'completed' | 'failed';

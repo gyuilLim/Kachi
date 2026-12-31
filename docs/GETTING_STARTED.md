@@ -38,7 +38,7 @@ Open **[http://localhost:3000](http://localhost:3000)**. `localhost` means the c
 1. Open **GitHub Trending** and select a project. Read what it does, how to use it, and the cited README evidence.
 2. Follow a source link to inspect the original material.
 3. Select **☆** on a useful item, then open **Saved** to find its captured explanation and links.
-4. Try **Model Updates**, **AI Briefing**, or **News Briefing**. Use the language selector to read in English or Korean.
+4. Try **Model Updates**, **AI Briefing**, or **News Briefing**. Use the language selector to read in any of the 10 supported languages.
 
 On a fresh install, collection and AI processing can take a few minutes. Sections become ready separately. A project list can appear before its longer explanation or English translation is ready. Progress and source status distinguish preparation from failure. If an error is shown, resolve it first, then use the section's **Refresh** or **Check again** control.
 

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center"><b>Your interests, briefed. A self-hosted reader for GitHub projects, model releases, news, and your own topics—with sources.</b></p>
-<p align="center">English · <a href="README.ko.md">한국어</a></p>
+<p align="center">English · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.tr.md">Türkçe</a></p>
 <p align="center"><a href="#quick-start">Quick start</a> · <a href="docs/GETTING_STARTED.md">User guide</a> · <a href="docs/GETTING_STARTED.md#troubleshooting">Troubleshooting</a></p>
 
 GitHub descriptions are often slogans. Model launches mix useful changes with marketing. News spreads across dozens of tabs.
@@ -46,7 +46,7 @@ npm start
 
 Open **[http://localhost:3000](http://localhost:3000)**. Keep the terminal running; press `Ctrl+C` to stop.
 
-Choose a GitHub project, read its explanation and source links, then select **☆** to keep it in **Saved**. Use the language selector for English or Korean. Initial collection and AI processing can take a few minutes; progress and original links stay available while explanations are prepared.
+Choose a GitHub project, read its explanation and source links, then select **☆** to keep it in **Saved**. Use the language selector to choose from 10 languages. Initial collection and AI processing can take a few minutes; progress and original links stay available while explanations are prepared.
 
 Port 3000 is a configurable default. If it is busy, use `npm start -- --port 3001` and open the address printed in the terminal.
 
@@ -67,7 +67,7 @@ Topics live in your local database and update while your server is running. Add 
 - **Understand the project.** README-backed explanations cover features, usage, examples, requirements, and limitations.
 - **Check the evidence.** Follow numbered references and original source links. Reported claims stay distinct from independent verification.
 - **Keep useful discoveries.** Save an item with a star. Its captured explanation and source links remain available when the live feed changes.
-- **Choose your language.** Switch the interface and briefings between English and Korean. Saved content and navigation stay intact.
+- **Choose your language.** Choose from 10 languages for the interface and briefings. Saved content and navigation stay intact.
 
 ![Kachi English GitHub Trending workspace with a project list and detailed explanation](docs/assets/kachi-github-en.png)
 
@@ -106,7 +106,7 @@ Use the list and detail pane side by side on desktop, or switch between them on 
 
 Kachi uses Node.js 22.18+ and a Codex CLI authenticated through an existing ChatGPT login. Model access and usage limits depend on your account. This is not an offline model.
 
-Public sources are collected and cached locally. The current curation pipeline produces Korean source briefings; English is a cached translation of those briefings. URLs, citation IDs, and source dates are retained. New or changed text is translated as needed, and preparation or failure is shown explicitly.
+Public sources are collected and cached locally. The current curation pipeline produces Korean source briefings; Codex translates them on demand and caches each language separately. URLs, citation IDs, and source dates are retained. New or changed text is translated as needed, and preparation or failure is shown explicitly.
 
 The reading workspace stores data in local SQLite. AI-generated descriptions are interpretations of collected material, not independent fact verification. Missing hardware, pricing, and licensing conditions are left unconfirmed rather than guessed. The current self-hosted workspace shares one save collection across devices connected to that instance.
 

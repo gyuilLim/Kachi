@@ -115,11 +115,11 @@ export function SaveButton({ input, id: existingId, title, compact = false }: {
     const saved = useSaved(), id = input ? savedId(input) : existingId!;
     const active = saved.items.some(item => item.id === id), busy = saved.pending.has(id);
     const name = title || (input ? savedPreview(input).title : t("항목"));
-    const label = active ? t("스크랩 해제") : getLanguage() === 'en' ? 'Save' : t("스크랩");
+    const label = active ? t("스크랩 해제") : t('저장');
     return <button type="button" className={`cp-save-button${compact ? ' cp-save-compact' : ' cp-button'}`} aria-pressed={active} aria-label={`${name} ${label}`} title={busy ? t("저장 중") : label} disabled={!saved.ready || busy} onClick={() => { if (input)
         void saved.toggle(input);
     else
         void saved.remove(id); }}>
-    <Star size={18} aria-hidden="true" fill={active ? 'currentColor' : 'none'}/>{tNode(!compact && <span>{tNode(busy ? t("처리 중") : active ? t("저장됨") : getLanguage() === 'en' ? 'Save' : t("스크랩"))}</span>)}
+    <Star size={18} aria-hidden="true" fill={active ? 'currentColor' : 'none'}/>{tNode(!compact && <span>{tNode(busy ? t("처리 중") : active ? t("저장됨") : t('저장'))}</span>)}
   </button>;
 }

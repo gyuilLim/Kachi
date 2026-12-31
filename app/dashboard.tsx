@@ -45,9 +45,9 @@ function DashboardContent() {
       <a className="simple-brand" href="/" onClick={event => navigate('github', event)} aria-label={t("까치 홈")}><span className="brand-mark"><Bird size={19}/></span><span>{t("까치")}</span></a>
       <nav aria-label={t("주 메뉴")}>
         <a href="/" onClick={event => navigate('github', event)} aria-current={view === 'github' ? 'page' : undefined}><Github size={16}/><span>GitHub Trending</span></a>
-        <a href="/models" onClick={event => navigate('models', event)} aria-current={view === 'models' ? 'page' : undefined}><Sparkles size={16}/><span>Model Updates</span></a>
-        <a href="/issues" onClick={event => navigate('issues', event)} aria-current={view === 'issues' ? 'page' : undefined}><Newspaper size={16}/><span>AI Briefing</span></a>
-        <a href="/news" onClick={event => navigate('news', event)} aria-current={view === 'news' ? 'page' : undefined}><Globe2 size={16}/><span>News Briefing</span></a>
+        <a href="/models" onClick={event => navigate('models', event)} aria-current={view === 'models' ? 'page' : undefined}><Sparkles size={16}/><span>{t('Model Updates')}</span></a>
+        <a href="/issues" onClick={event => navigate('issues', event)} aria-current={view === 'issues' ? 'page' : undefined}><Newspaper size={16}/><span>{t('AI Briefing')}</span></a>
+        <a href="/news" onClick={event => navigate('news', event)} aria-current={view === 'news' ? 'page' : undefined}><Globe2 size={16}/><span>{t('News Briefing')}</span></a>
         <a href="/topics" onClick={event => navigate('topics', event)} aria-current={view === 'topics' ? 'page' : undefined}><SlidersHorizontal size={16}/><span>{t('관심 분야')}</span></a>
 
       </nav>

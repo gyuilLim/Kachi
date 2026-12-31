@@ -223,7 +223,7 @@
   .simple-shell .simple-brand>span:last-child { display:none; }
 }
 @media (max-width:600px) {
-  .simple-shell .simple-header { display:flex; flex-direction:column; align-items:stretch; justify-content:center; height:156px; padding:8px 16px; gap:8px; }
+  .simple-shell .simple-header { display:flex; flex-direction:column; flex-wrap:nowrap; align-items:stretch; justify-content:center; height:auto; min-height:156px; padding:8px 16px; gap:8px; }
   .simple-shell .simple-brand { align-self:flex-start; min-height:32px; }
   .simple-shell .simple-brand>span:last-child { display:inline; }
   .simple-shell .simple-header nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }

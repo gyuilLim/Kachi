@@ -30,6 +30,7 @@ const schema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('models'), item: model }).strict(),
   z.object({ kind: z.literal('issues'), item: issue }).strict(),
   z.object({ kind: z.literal('news'), item: news }).strict(),
+  z.object({ kind: z.literal('topics'), item: z.object({ ...illustrated, id, topicId: id, topicName: short, title: short, summary: text, why: text, caveat: optionalText, publishedAt: date, updatedAt: date, sources: z.array(z.object({ id, kind: z.enum(['news', 'research', 'github']), title: short, url, publisher: short, publishedAt: date, excerpt: text.transform(() => ''), coverage: z.enum(['headline', 'abstract', 'metadata']) })).min(1).max(6) }) }).strict(),
 ]);
 export function validateSave(input: unknown): SaveInput { return schema.parse(input); }
-export const savedKey = z.string().min(1).max(700).regex(/^(github|models|issues|news):.+$/);
+export const savedKey = z.string().min(1).max(700).regex(/^(github|models|issues|news|topics):.+$/);

@@ -14,6 +14,7 @@
   "scripts": {
     "dev": "node scripts/run-local.mjs",
     "build": "vite build --config vite.config.ts",
+    "prestart": "npm run doctor && npm run build",
     "start": "node scripts/run-local.mjs --production",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts",

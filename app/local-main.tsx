@@ -4,4 +4,5 @@ import Dashboard from './dashboard';
 import './globals.css';
 import './workspace.css';
 import './reading.css';
+import './topics.css';
 createRoot(document.getElementById('root')!).render(<React.StrictMode><Dashboard /></React.StrictMode>);

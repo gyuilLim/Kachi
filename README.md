@@ -2,12 +2,13 @@
   <img src="docs/assets/kachi-cover.png" alt="Kachi — Understand what’s worth reading. Keep what matters." width="100%" />
 </p>
 
-<p align="center"><b>A self-hosted AI briefing reader for GitHub projects, model releases, and news—with source-linked explanations.</b></p>
+<p align="center"><b>Your interests, briefed. A self-hosted reader for GitHub projects, model releases, news, and your own topics—with sources.</b></p>
 <p align="center">English · <a href="README.ko.md">한국어</a></p>
+<p align="center"><a href="#quick-start">Quick start</a> · <a href="docs/GETTING_STARTED.md">User guide</a> · <a href="docs/GETTING_STARTED.md#troubleshooting">Troubleshooting</a></p>
 
 GitHub descriptions are often slogans. Model launches mix useful changes with marketing. News spreads across dozens of tabs.
 
-Kachi helps you understand what a project actually does, inspect the evidence behind a summary, and save the discoveries you want to revisit.
+Kachi helps you understand what a project actually does, follow topics you care about, inspect the evidence behind a summary, and save the discoveries you want to revisit. Download the code and run it on your own computer.
 
 ## See it in action
 
@@ -17,24 +18,49 @@ Kachi helps you understand what a project actually does, inspect the evidence be
 
 The demo and screenshots show the running English application with collected source data and a separate demo save collection.
 
-## Quickstart
+## Quick start
 
-You need **Node.js 22.18+**, npm, and a recent [Codex CLI](https://developers.openai.com/codex/cli/) signed in with ChatGPT. Model access and usage limits depend on your account.
+Requires [Node.js 22.18+](https://nodejs.org/en/download) with npm, [Git](https://git-scm.com/downloads), and a ChatGPT account with Codex access. Verified on Linux; see the [setup guide](docs/GETTING_STARTED.md#requirements) for platform notes.
 
-```bash
+### 1. Set up Codex once
+
+Kachi uses [Codex CLI](https://developers.openai.com/codex/cli/) to write explanations and translations. If you already use Codex with a ChatGPT login, skip this step. Model access and usage limits depend on your account.
+
+```sh
+npm install -g @openai/codex
 codex login
+```
 
+### 2. Install and start Kachi
+
+```sh
 git clone https://github.com/gyuilLim/Kachi.git
 cd Kachi
 npm ci
-npm run doctor
-npm run build
 npm start
 ```
 
-Open **http://127.0.0.1:8914**. Initial collection, README explanations and English translations can take a few minutes. Progress and original links remain available while they are prepared.
+`npm start` checks Node and Codex sign-in, builds the reader, and starts the local server. No environment file is required.
 
-For development, use `npm run dev`. To choose another port, run `npm start -- --port 8915`.
+### 3. Open and read
+
+Open **[http://localhost:3000](http://localhost:3000)**. Keep the terminal running; press `Ctrl+C` to stop.
+
+Choose a GitHub project, read its explanation and source links, then select **☆** to keep it in **Saved**. Use the language selector for English or Korean. Initial collection and AI processing can take a few minutes; progress and original links stay available while explanations are prepared.
+
+Port 3000 is a configurable default. If it is busy, use `npm start -- --port 3001` and open the address printed in the terminal.
+
+[First-run help, updates, backups, and access from another device →](docs/GETTING_STARTED.md)
+
+## Make it your briefing
+
+**Add your own interests, without editing code or installing a skill.** Open **My Topics**, give a topic a name, add search keywords, and describe what you want to hear about. Choose news, research papers, GitHub projects, or a combination.
+
+For example, follow **Robotics** for product launches and practical research, or **Climate & Energy** for policy and technology developments. Each topic gets a source-linked briefing in the same reading workspace, with English/Korean translation, highlights, and saved stories.
+
+![Kachi My Topics setup in English](docs/assets/kachi-topics-en.png)
+
+Topics live in your local database and update while your server is running. Add up to 8 topics, with up to 4 keywords each. The initial adapters use Google News headlines, arXiv abstracts, and GitHub repository descriptions; evidence coverage is labeled rather than presented as a full article, full paper, or README review. [Create your first topic →](docs/GETTING_STARTED.md#create-a-topic)
 
 ## Read, check, save
 
@@ -45,7 +71,7 @@ For development, use `npm run dev`. To choose another port, run `npm start -- --
 
 ![Kachi English GitHub Trending workspace with a project list and detailed explanation](docs/assets/kachi-github-en.png)
 
-## Four briefing sections
+## Briefing feeds
 
 | Section | What you get |
 | --- | --- |
@@ -53,6 +79,7 @@ For development, use `npm run dev`. To choose another port, run `npm start -- --
 | Model Updates | Model announcements and useful conditions, with dated sources |
 | AI Briefing | Experiments, research, incidents, and developments worth discussing |
 | News Briefing | Korea and world news, with related reports grouped and linked |
+| My Topics | Your own interests, keywords, focus, and selected source types |
 
 <details>
 <summary>Model Updates, AI Briefing, and News Briefing screenshots</summary>
@@ -89,7 +116,7 @@ No environment file is required. To customize defaults, copy `.env.example` to `
 
 | Setting | Purpose | Default |
 | --- | --- | --- |
-| `PORT` | HTTP listen port | `8914` |
+| `PORT` | HTTP listen port | `3000` |
 | `KACHI_HOST` | Local interface IP | `127.0.0.1` |
 | `KACHI_DATA_DIR` | Local database, image cache and research output | `./data` |
 | `KACHI_CODEX_BIN` | Codex CLI executable | `codex` |
@@ -112,6 +139,8 @@ Research starts only when requested. The installer retains the upstream license;
 
 ## Development checks
 
+For live code changes, run `npm run dev`. It starts the development server without a production build. Use `npm run build` when you only need to build the UI, or `npm run doctor` to check setup without starting the app.
+
 ```bash
 npm run typecheck
 npm test
@@ -124,7 +153,7 @@ The tests use isolated temporary databases and fake model responses; they do not
 
 ## Scope and contributions
 
-The public edition focuses on these four briefing sections and saved items. Reports about broken feeds, unclear explanations, installation problems, and mobile reading are useful. Include the affected section, source URL, and steps to reproduce. Do not include account credentials or private local data.
+The public edition includes four built-in briefing feeds, custom topics, and saved items. Reports about broken feeds, unclear explanations, installation problems, and mobile reading are useful. Include the affected section, source URL, and steps to reproduce. Do not include account credentials or private local data.
 
 ## License and attribution
 

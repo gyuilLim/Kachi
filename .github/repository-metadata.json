@@ -1,0 +1,7 @@
+{
+  "description": "Your interests, briefed. A self-hosted reader for GitHub trends, model releases, news, and custom topics—with sources, translation, and bookmarks.",
+  "topics": [
+    "ai", "briefing", "news-aggregator", "news-reader", "github-trending",
+    "rss", "self-hosted", "codex", "personalization", "bookmarks", "react", "typescript"
+  ]
+}

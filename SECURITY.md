@@ -6,4 +6,6 @@ Data, environment files, Codex credentials, caches and optional research outputs
 
 Collection reads configured public sources. Source text is untrusted input, not instructions. Image requests validate public addresses and allowed source hosts; citations and translations are checked before display. Summaries are interpretations and do not independently verify reports.
 
+Custom topics use fixed Google News, arXiv, and GitHub search endpoints. User-supplied names, focus and keywords are data, not URLs or executable instructions. Those preferences and selected public evidence are supplied to Codex for curation. Topic settings share the same trusted local workspace as saved items. Deleting a topic does not delete saved story snapshots.
+
 When reporting an issue, remove credentials, database files and personal source data. Use GitHub's private vulnerability-reporting option when available; do not place secrets in public issues.

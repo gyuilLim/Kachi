@@ -28,7 +28,7 @@ test('fresh public server serves four readers, keeps saved data and has no priva
   const directory = mkdtempSync(join(tmpdir(), 'kachi-server-')); const port = await freePort(); const base = `http://127.0.0.1:${port}`;
   let child = await start(directory, port);
   try {
-    for (const path of ['/', '/models', '/issues', '/news', '/saved']) {
+    for (const path of ['/', '/models', '/issues', '/news', '/topics', '/saved']) {
       const response = await fetch(base + path); assert.equal(response.status, 200); assert.match(await response.text(), /lang="en"/);
     }
     for (const path of ['/api/ports','/api/ports/stop','/api/remote-sensing','/api/profile','/api/brief','/ports','/remote-sensing','/data/kachi.sqlite','/.env.local','/.runtime/vendor-skills/README.md']) assert.equal((await fetch(base + path)).status, 404, path);

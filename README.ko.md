@@ -2,9 +2,11 @@
 
 [English](README.md) · 한국어
 
+[빠른 시작](#빠른-시작) · [사용 안내서](docs/GETTING_STARTED.ko.md) · [문제 해결](docs/GETTING_STARTED.ko.md#문제-해결)
+
 ![까치 표지](docs/assets/kachi-cover.png)
 
-GitHub 프로젝트·새 모델·뉴스를 근거와 함께 읽고 관심 항목을 저장하는 자체 호스팅 브리핑 도구입니다.
+GitHub 프로젝트·새 모델·뉴스와 **내가 추가한 관심 분야**를 근거와 함께 읽고 저장하는 자체 호스팅 브리핑 도구입니다. 코드를 내려받아 각자의 컴퓨터에서 실행합니다.
 
 ## 실제 사용 화면
 
@@ -14,6 +16,7 @@ GitHub 프로젝트·새 모델·뉴스를 근거와 함께 읽고 관심 항목
 
 ## 무엇을 할 수 있나요?
 
+- **관심 분야 추가:** 주제·키워드·관심 범위와 뉴스·논문·GitHub 출처를 직접 설정합니다. 코드를 고치거나 스킬을 설치할 필요가 없습니다.
 - **GitHub Trending:** README를 읽고 실제 기능·사용 흐름·활용 예시·실행 조건을 설명합니다.
 - **Model Updates:** 모델 발표·등록 정보와 날짜·사용 조건을 정리합니다.
 - **AI Briefing:** 실험·연구·성과·사고·논쟁 등 이야기할 만한 AI 이슈를 선별합니다.
@@ -22,30 +25,59 @@ GitHub 프로젝트·새 모델·뉴스를 근거와 함께 읽고 관심 항목
 
 ![까치 프로젝트 읽기 화면](docs/assets/kachi-github-en.png)
 
+## 내 관심 분야를 브리핑으로
+
+**My Topics(관심 분야)**에서 이름과 키워드를 입력하고 어떤 소식을 받고 싶은지 적으세요. 예를 들어 로보틱스의 실제 제품·연구 동향이나 기후·에너지의 정책·기술 변화를 추적할 수 있습니다. 수집할 출처는 뉴스·논문·GitHub 중 고릅니다.
+
+![관심 분야 설정 영어 화면](docs/assets/kachi-topics-en.png)
+
+주제는 최대 8개, 키워드는 주제당 최대 4개까지 등록할 수 있습니다. 서버가 켜져 있으면 자동으로 갱신하며, 각 주제에서도 번역·핵심 강조·출처 확인·스크랩을 사용합니다. 설정과 결과는 로컬에 보관합니다. 초기 수집기는 Google 뉴스 제목·arXiv 초록·GitHub 저장소 설명을 사용하고, 전문이나 README 전체를 읽은 것처럼 설명하지 않습니다. [관심 분야 등록 안내 →](docs/GETTING_STARTED.ko.md#관심-분야-추가)
+
 ## 한국어와 영어
 
 상단 언어 설정으로 UI와 브리핑·스크랩을 함께 바꿉니다. 설정은 브라우저별로 저장하며, 언어를 바꿔도 선택 항목과 모바일 목록/상세 이동을 유지합니다. 공개판은 영어를 기본값으로 하며 한국어로 바꿔 사용할 수 있습니다. 별도 코드 두 벌을 관리하지 않습니다.
 
 기존 한국어 브리핑을 원본으로 유지하고 영어는 Codex로 번역해 캐시합니다. 내용이 바뀌면 새로 번역하고, 준비·실패 상태를 표시합니다. 원문 링크·근거 ID·날짜를 유지합니다. 영어 화면에서 저장해도 원본 설명과 근거를 보관하고 두 언어로 다시 읽을 수 있습니다.
 
-## 실행
+## 빠른 시작
 
-Node.js 22.18 이상과 npm, ChatGPT 로그인으로 인증된 [Codex CLI](https://developers.openai.com/codex/cli/)가 필요합니다.
+[Node.js 22.18 이상](https://nodejs.org/en/download)과 npm, [Git](https://git-scm.com/downloads), Codex를 사용할 수 있는 ChatGPT 계정이 필요합니다. Linux에서 실행을 검증했으며 다른 환경에 대한 안내는 [사용 안내서](docs/GETTING_STARTED.ko.md#준비물)를 참고하세요.
 
-```bash
+### 1. Codex 최초 설정
+
+설명과 번역은 [Codex CLI](https://developers.openai.com/codex/cli/)로 작성합니다. 이미 ChatGPT 로그인으로 Codex를 사용 중이면 이 단계는 건너뛰세요. 모델 접근과 사용 한도는 계정에 따릅니다.
+
+```sh
+npm install -g @openai/codex
 codex login
+```
 
+### 2. 설치하고 실행
+
+```sh
 git clone https://github.com/gyuilLim/Kachi.git
 cd Kachi
 npm ci
-npm run doctor
-npm run build
 npm start
 ```
 
-http://127.0.0.1:8914 에 접속합니다. 처음 자료를 모으고 설명·번역을 준비하는 데 몇 분 걸릴 수 있습니다. 다른 포트는 `npm start -- --port 8915`, 개발 실행은 `npm run dev`를 사용합니다.
+`npm start`가 Node·Codex 로그인 확인과 화면 빌드를 처리한 뒤 로컬 서버를 실행합니다. 환경 설정 파일은 따로 만들지 않아도 됩니다.
+
+### 3. 브라우저에서 읽기
+
+**[http://localhost:3000](http://localhost:3000)** 에 접속하세요. 터미널은 켜두고, 종료할 때는 `Ctrl+C`를 누릅니다.
+
+GitHub 프로젝트를 선택해 설명과 출처를 읽고 **☆**로 저장하면 **Saved**에서 다시 볼 수 있습니다. 상단 언어 설정으로 한국어와 영어를 바꾸세요. 처음 자료를 모으고 설명·번역을 준비하는 데 몇 분 걸릴 수 있으며, 준비 중에도 진행 상태와 원문 링크를 확인할 수 있습니다.
+
+3000은 변경할 수 있는 기본 포트입니다. 이미 사용 중이면 `npm start -- --port 3001`로 실행하고 터미널에 표시된 주소로 접속하세요.
+
+[첫 실행·업데이트·백업·다른 기기 접속 안내 →](docs/GETTING_STARTED.ko.md)
+
+## 설정과 개발
 
 기본값을 바꾸려면 `.env.example`을 `.env.local`로 복사하세요. `VITE_KACHI_DEFAULT_LANGUAGE=ko`로 빌드 기본 언어를 한국어로 지정할 수도 있습니다. 브라우저에서 선택한 언어가 빌드 기본값보다 우선합니다.
+
+코드를 수정하며 확인할 때는 `npm run dev`, 실행 환경만 확인할 때는 `npm run doctor`, 화면만 빌드할 때는 `npm run build`를 사용합니다.
 
 최근 30일 반응 조사는 선택 기능입니다. Python 3.12 이상을 준비한 뒤 `npm run research:install`로 엔진을 설치합니다. 네 브리핑의 기본 수집에는 이 엔진이 필요하지 않습니다.
 

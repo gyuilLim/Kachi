@@ -1,6 +1,6 @@
 # Kachi README assets
 
-- `kachi-cover.png`: AI-generated Kachi / 까치 cover concept, using the built-in image_gen tool. The exact prompt is recorded in the local release review outputs.
+- `kachi-cover.png`: AI-generated Kachi cover, edited using the built-in image_gen tool to remove the Korean lettering while preserving the magpie illustration, English wordmark, colors, and tagline.
 - `kachi-*-en.png`: seven actual application screenshots in English, including mobile list/detail and the four briefing menus.
 - `kachi-demo-en.gif` and `kachi-demo-en.mp4`: approximately 23-second walkthrough captured from real browser screencast frames. No audio stream or added soundtrack.
 

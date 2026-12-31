@@ -15,7 +15,8 @@ type SavedContextValue = {
 const SavedContext = createContext<SavedContextValue | null>(null);
 export function useSaved() { const value = useContext(SavedContext); if (!value)
     throw new Error('SavedProvider is required'); return value; }
-export function SavedProvider({ children }: {
+export function SavedProvider({ children,demo=false }: {
+    demo?: boolean;
     children: ReactNode;
 }) {
     const [items, setItems] = useState<SavedIndex[]>([]), [ready, setReady] = useState(false), [loading, setLoading] = useState(true);
@@ -49,13 +50,14 @@ export function SavedProvider({ children }: {
         }
     }, []);
     useEffect(() => {
+        if(demo)return;
         mounted.current = true;
         void refresh();
         const visible = () => { if (!document.hidden)
             void refresh(); };
         document.addEventListener('visibilitychange', visible);
         return () => { mounted.current = false; version.current++; document.removeEventListener('visibilitychange', visible); };
-    }, [refresh]);
+    }, [refresh,demo]);
     useEffect(() => { if (!items.some(item => item.localization?.status === 'pending')) return; const timer = setInterval(() => void refresh(), 3000); return () => clearInterval(timer); }, [items, refresh]);
     useEffect(() => { if (!notice)
         return; const timer = setTimeout(() => setNotice(''), 3500); return () => clearTimeout(timer); }, [notice]);

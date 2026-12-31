@@ -6,12 +6,17 @@ O Kachi roda no seu computador e resume projetos populares do GitHub, lançament
 
 ## Início rápido
 
-Você precisa do Node.js 22.18 ou superior, npm, Git e uma conta do ChatGPT com acesso ao Codex.
+Experimente a demonstração sem chave. Conecte seu modelo nas configurações para receber atualizações.
+
+### Docker Compose
 
 ```sh
-npm install -g @openai/codex
-codex login
+git clone https://github.com/gyuilLim/Kachi.git
+cd Kachi
+docker compose up -d --build
 ```
+
+### Node.js 22.18+ · npm
 
 ```sh
 git clone https://github.com/gyuilLim/Kachi.git
@@ -22,6 +27,6 @@ npm start
 
 [http://localhost:3000](http://localhost:3000)
 
-Selecione Português no topo da página. Adicione um tema e palavras-chave e escolha entre notícias, artigos científicos e GitHub. Clique em ☆ para salvar um artigo. A primeira tradução pelo Codex pode levar alguns minutos.
+Selecione Português no topo da página. Adicione um tema e palavras-chave e escolha entre notícias, artigos científicos e GitHub. Clique em ☆ para salvar um artigo.
 
 [Demo](docs/assets/kachi-demo-en.mp4) · [Setup guide (English)](docs/GETTING_STARTED.md)

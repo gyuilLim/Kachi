@@ -37,22 +37,25 @@ GitHub 프로젝트·새 모델·뉴스와 **내가 추가한 관심 분야**를
 
 상단 언어 설정으로 UI와 브리핑·스크랩을 함께 바꿉니다. 설정은 브라우저별로 저장하며, 언어를 바꿔도 선택 항목과 모바일 목록/상세 이동을 유지합니다. 공개판은 영어를 기본값으로 하며 한국어로 바꿔 사용할 수 있습니다. 별도 코드 두 벌을 관리하지 않습니다.
 
-기존 한국어 브리핑을 원본으로 유지하고 선택한 언어로 Codex가 번역해 언어별로 캐시합니다. 내용이 바뀌면 새로 번역하고, 준비·실패 상태를 표시합니다. 원문 링크·근거 ID·날짜를 유지합니다. 어떤 언어로 저장해도 원본 설명과 근거를 보관하고 원하는 언어로 다시 읽을 수 있습니다.
+기존 한국어 브리핑을 원본으로 유지하고 선택한 AI가 원하는 언어로 번역해 언어별로 캐시합니다. 내용이 바뀌면 새로 번역하고, 준비·실패 상태를 표시합니다. 원문 링크·근거 ID·날짜를 유지합니다. 어떤 언어로 저장해도 원본 설명과 근거를 보관하고 원하는 언어로 다시 읽을 수 있습니다.
 
 ## 빠른 시작
 
-[Node.js 22.18 이상](https://nodejs.org/en/download)과 npm, [Git](https://git-scm.com/downloads), Codex를 사용할 수 있는 ChatGPT 계정이 필요합니다. Linux에서 실행을 검증했으며 다른 환경에 대한 안내는 [사용 안내서](docs/GETTING_STARTED.ko.md#준비물)를 참고하세요.
+**키 없이 체험하기** · Docker Compose로 시작하면 예시 브리핑을 10개 언어로 읽고 별표로 저장할 수 있어요. 데모 스크랩은 이 브라우저에만 남습니다.
 
-### 1. Codex 최초 설정
-
-설명과 번역은 [Codex CLI](https://developers.openai.com/codex/cli/)로 작성합니다. 이미 ChatGPT 로그인으로 Codex를 사용 중이면 이 단계는 건너뛰세요. 모델 접근과 사용 한도는 계정에 따릅니다.
+### Docker Compose
 
 ```sh
-npm install -g @openai/codex
-codex login
+git clone https://github.com/gyuilLim/Kachi.git
+cd Kachi
+docker compose up -d --build
 ```
 
-### 2. 설치하고 실행
+[localhost:3000](http://localhost:3000)을 열고 **AI 설정**에서 제공자와 모델을 선택하세요. Docker에는 Codex CLI와 모델이 포함되어 있지 않습니다.
+
+### Node.js 22.18+ · npm
+
+기존 Codex 로그인을 그대로 사용하려면 이 방법을 선택하세요. 다른 제공자를 선택하거나 데모로 시작할 때는 Codex 설치가 필요 없습니다.
 
 ```sh
 git clone https://github.com/gyuilLim/Kachi.git
@@ -63,7 +66,7 @@ npm start
 
 `npm start`가 Node·Codex 로그인 확인과 화면 빌드를 처리한 뒤 로컬 서버를 실행합니다. 환경 설정 파일은 따로 만들지 않아도 됩니다.
 
-### 3. 브라우저에서 읽기
+### 브라우저에서 읽기
 
 **[http://localhost:3000](http://localhost:3000)** 에 접속하세요. 터미널은 켜두고, 종료할 때는 `Ctrl+C`를 누릅니다.
 
@@ -83,7 +86,11 @@ GitHub 프로젝트를 선택해 설명과 출처를 읽고 **☆**로 저장하
 
 ## 실행 조건과 한계
 
-Node.js 22.18 이상과 기존 ChatGPT 로그인으로 인증된 Codex CLI가 필요합니다. 모델 접근과 사용 한도는 계정에 따르며 오프라인 모델이 아닙니다. 데이터와 스크랩은 로컬 SQLite에 보관하고 같은 인스턴스에 접속한 기기에서 공유합니다. 이미지 캐시는 정리될 수 있지만 저장한 본문과 원문 링크는 유지합니다.
+**AI 설정**에서 OpenAI, Claude, Gemini, DeepSeek, Qwen, OpenRouter, Ollama, LM Studio 또는 OpenAI 호환 서버를 연결할 수 있습니다. 제공자의 모델 ID를 입력하거나 로컬 모델 목록을 불러오세요. 연결 테스트와 자동 수집에 비용이 발생할 수 있습니다. 선택한 제공자에게 수집 자료와 관심 분야가 전달됩니다. API 키는 서버의 SQLite에 평문으로 보관하므로 데이터 폴더와 백업을 보호하세요. [연결 방법](docs/GETTING_STARTED.ko.md#ai-연결)
+
+![Ollama를 선택한 AI 설정 화면](docs/assets/kachi-ai-settings-en.png)
+
+데이터와 스크랩은 로컬 SQLite에 보관하고 같은 인스턴스에 접속한 기기에서 공유합니다. 이미지 캐시는 정리될 수 있지만 저장한 본문과 원문 링크는 유지합니다.
 
 AI 설명은 수집 자료의 정리이며 독립적인 사실 검증이 아닙니다. 자료에 없는 성능·가격·권한·실행 조건은 추측하지 않습니다.
 

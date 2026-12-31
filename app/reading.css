@@ -19,7 +19,9 @@
 .reading-workspace :is(button,a,summary):focus-visible { outline:2px solid var(--cp-accent); outline-offset:4px; }
 .reading-workspace button { font-family:inherit; cursor:pointer; }
 .reading-workspace button:disabled { opacity:.55; cursor:wait; }
-.reading-workspace button:active:not(:disabled) { background-color:#f4d2dc; }
+@media (hover:hover) and (pointer:fine) {
+  .reading-workspace button:active:not(:disabled) { background-color:#f4d2dc; }
+}
 .reading-workspace a { text-underline-offset:4px; }
 .reading-workspace a:hover { text-decoration:underline; }
 .reading-workspace h1,.reading-workspace h2,.reading-workspace h3 { color:inherit; letter-spacing:-.025em; overflow-wrap:anywhere; }

@@ -6,12 +6,17 @@ Kachi 在本地运行，为你汇总 GitHub 热门项目、模型发布和新闻
 
 ## 快速开始
 
-需要 Node.js 22.18+、npm、Git 和可使用 Codex 的 ChatGPT 账号。
+无需密钥即可试用。点击设置中的齿轮图标，连接自己的模型并启用实时简报。
+
+### Docker Compose
 
 ```sh
-npm install -g @openai/codex
-codex login
+git clone https://github.com/gyuilLim/Kachi.git
+cd Kachi
+docker compose up -d --build
 ```
+
+### Node.js 22.18+ · npm
 
 ```sh
 git clone https://github.com/gyuilLim/Kachi.git
@@ -22,6 +27,6 @@ npm start
 
 [http://localhost:3000](http://localhost:3000)
 
-在顶部选择简体中文。添加感兴趣的主题和关键词，选择新闻、论文或 GitHub 作为来源。点击 ☆ 收藏文章。Codex 按需翻译简报，首次翻译可能需要几分钟。
+在顶部选择简体中文。添加感兴趣的主题和关键词，选择新闻、论文或 GitHub 作为来源。点击 ☆ 收藏文章。
 
 [Demo](docs/assets/kachi-demo-en.mp4) · [Setup guide (English)](docs/GETTING_STARTED.md)

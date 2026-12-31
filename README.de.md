@@ -6,12 +6,17 @@ Kachi fasst beliebte GitHub-Projekte, neue Modelle und Nachrichten mit Quellenan
 
 ## Schnellstart
 
-Du brauchst Node.js ab 22.18, npm, Git und ein ChatGPT-Konto mit Codex-Zugang.
+Teste die Demo ohne Schlüssel. Verbinde dein Modell in den Einstellungen für aktuelle Meldungen.
+
+### Docker Compose
 
 ```sh
-npm install -g @openai/codex
-codex login
+git clone https://github.com/gyuilLim/Kachi.git
+cd Kachi
+docker compose up -d --build
 ```
+
+### Node.js 22.18+ · npm
 
 ```sh
 git clone https://github.com/gyuilLim/Kachi.git
@@ -22,6 +27,6 @@ npm start
 
 [http://localhost:3000](http://localhost:3000)
 
-Wähle oben Deutsch aus. Füge ein Thema und Stichwörter hinzu und wähle Nachrichten, Forschungsarbeiten oder GitHub als Quellen. Mit ☆ speicherst du Beiträge. Die erste Übersetzung mit Codex kann einige Minuten dauern.
+Wähle oben Deutsch aus. Füge ein Thema und Stichwörter hinzu und wähle Nachrichten, Forschungsarbeiten oder GitHub als Quellen. Mit ☆ speicherst du Beiträge.
 
 [Demo](docs/assets/kachi-demo-en.mp4) · [Setup guide (English)](docs/GETTING_STARTED.md)

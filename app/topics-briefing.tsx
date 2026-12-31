@@ -10,8 +10,8 @@ const date = (value: string) => new Date(value).toLocaleString(localeCode(), { m
 const selectedFromUrl = () => new URLSearchParams(window.location.search).get('topic') || '';
 const coverageLabels = { headline: '뉴스 제목만 확인', abstract: '논문 초록 확인', metadata: '저장소 설명 확인' } as const;
 const errorLabels = {
-  auth: 'Codex 로그인을 확인한 뒤 다시 시도해주세요.', 'rate-limit': 'Codex 사용 한도가 회복되면 다시 시도해주세요.',
-  unavailable: '출처나 Codex에 연결하지 못했어요. 수집 상태와 서버 설정을 확인해주세요.',
+  auth: 'AI 로그인을 확인한 뒤 다시 시도해주세요.', 'rate-limit': 'AI 사용 한도가 회복되면 다시 시도해주세요.',
+  unavailable: '출처나 AI에 연결하지 못했어요. 수집 상태와 서버 설정을 확인해주세요.',
   timeout: '관심 분야 정리가 지연되고 있어요. 잠시 후 다시 시도해주세요.',
   failed: '관심 분야를 정리하지 못했어요. 잠시 후 다시 시도해주세요.',
 };

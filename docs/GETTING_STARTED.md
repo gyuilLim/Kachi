@@ -6,14 +6,14 @@
 
 - Node.js **22.18 or newer**, with npm. Check with `node --version` and `npm --version`.
 - Git, for downloading and updating the source.
-- A recent [Codex CLI](https://developers.openai.com/codex/cli/), signed in with a ChatGPT account that has Codex access. Model usage counts toward your account's limits.
+- A signed-in Codex CLI is optional and only needed for the Codex provider.
 - Internet access for collecting public sources and running AI processing.
 
 The release is verified on Linux with Node.js 22.23.4. On macOS, the same Node/npm commands are intended to work, but have not been release-tested. On Windows, use WSL2 and install Node, Git, and Codex inside the same Linux environment; native Windows has not been verified.
 
 ## Install and run
 
-If you have not installed and signed in to Codex:
+Only for the Codex provider, install and sign in before starting Kachi.
 
 ```sh
 npm install -g @openai/codex
@@ -29,9 +29,20 @@ npm ci
 npm start
 ```
 
-Startup checks your Node version and Codex sign-in, builds the UI, and prints the server address. It does not send a model request during the setup check. Once the server starts, background collection and AI processing can use your Codex account.
+A fresh install without Codex opens in demo mode. With a signed-in Codex CLI or a saved provider, automatic collection and model calls can begin at startup.
 
 Open **[http://localhost:3000](http://localhost:3000)**. `localhost` means the computer running Kachi. Leave the terminal running and use `Ctrl+C` to stop. To run it again, return to the `Kachi` directory and run `npm start`.
+
+## Connect a model
+
+1. Open the settings gear. For a cloud provider, enter the exact model ID and your own API key. For Qwen, check your regional or workspace base URL. Custom endpoints must support Chat Completions. Enter the base URL including any version prefix, without the final /chat/completions.
+2. For Ollama or LM Studio, start the server and install a model first. Select **List models**. Kachi never downloads model weights. Choose a model that follows JSON instructions and understands Korean as well as your display language.
+3. **Test connection** requests a small JSON object. Codex checks login status only. **Connect and save** reuses a successful test for two minutes when settings match. Saving replaces the previous server-wide configuration and starts live collection. Cached stories remain available. The test cannot guarantee quality on longer inputs. Testing, translations and automatic updates may cost money.
+4. The API key is stored in plaintext in SQLite. Protect the database and backups. When binding a native installation to a private interface, enter the contents of ai-admin.key in the data directory to change settings. This protects AI configuration only. Keep the entire instance on a trusted network.
+
+### Docker Compose
+
+Use the [Docker quick start](../README.md#docker-compose). Set KACHI_PORT to change the published localhost port. The named volume survives docker compose down. The image omits Codex CLI and optional Python community research. For local inference the container uses host.docker.internal. On Linux a loopback-only model server may be unreachable from the container. Use the native Node installation in that case.
 
 ## Your first briefing
 
@@ -55,7 +66,7 @@ You can keep up to 8 topics in **My Topics**. Edit a topic to change its focus o
 
 While the server runs, topics check for updates every 15 minutes and select up to 8 relevant stories from the last 7 days. A manual refresh is limited to one attempt per minute. Results depend on available sources, not an exhaustive web search: news evidence is a Google News headline, research evidence is an arXiv abstract, and project evidence is a GitHub repository description. The UI labels these limits and shows source failures. If a refresh fails, the last prepared briefing is kept.
 
-Topic names, focus, keywords, and collected public evidence are supplied to Codex for curation. Source material is treated as data, with no tools or user-authored code executed. This feature is configured inside Kachi and does not require an agent skill. Optional last30days research remains a separate feature for GitHub projects.
+Topic names, focus, keywords, and collected public evidence are supplied to your selected provider for curation. Source material is treated as data, with no tools or user-authored code executed. This feature is configured inside Kachi and does not require an agent skill. Optional last30days research remains a separate feature for GitHub projects.
 
 ## Choose a port
 

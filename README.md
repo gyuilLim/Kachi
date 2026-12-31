@@ -20,18 +20,21 @@ The demo and screenshots show the running English application with collected sou
 
 ## Quick start
 
-Requires [Node.js 22.18+](https://nodejs.org/en/download) with npm, [Git](https://git-scm.com/downloads), and a ChatGPT account with Codex access. Verified on Linux; see the [setup guide](docs/GETTING_STARTED.md#requirements) for platform notes.
+**Try it without a key.** Start with sample briefings in 10 languages. Demo stars stay in this browser. Connect your own model in **AI settings** for live feeds.
 
-### 1. Set up Codex once
-
-Kachi uses [Codex CLI](https://developers.openai.com/codex/cli/) to write explanations and translations. If you already use Codex with a ChatGPT login, skip this step. Model access and usage limits depend on your account.
+### Docker Compose
 
 ```sh
-npm install -g @openai/codex
-codex login
+git clone https://github.com/gyuilLim/Kachi.git
+cd Kachi
+docker compose up -d --build
 ```
 
-### 2. Install and start Kachi
+Open [localhost:3000](http://localhost:3000). The image contains the reader and its server. No model weights or Codex credentials are bundled.
+
+### Node.js 22.18+ and npm
+
+Use this option to reuse a signed-in Codex CLI. A new workspace without Codex starts in demo mode. Choose a provider from the settings gear when ready.
 
 ```sh
 git clone https://github.com/gyuilLim/Kachi.git
@@ -42,7 +45,7 @@ npm start
 
 `npm start` checks Node and Codex sign-in, builds the reader, and starts the local server. No environment file is required.
 
-### 3. Open and read
+### Open and read
 
 Open **[http://localhost:3000](http://localhost:3000)**. Keep the terminal running; press `Ctrl+C` to stop.
 
@@ -104,9 +107,13 @@ Use the list and detail pane side by side on desktop, or switch between them on 
 
 ## Requirements and AI processing
 
-Kachi uses Node.js 22.18+ and a Codex CLI authenticated through an existing ChatGPT login. Model access and usage limits depend on your account. This is not an offline model.
+**Bring your own model.** Choose OpenAI, Claude, Gemini, DeepSeek, Qwen, OpenRouter, Ollama, LM Studio, an OpenAI-compatible endpoint or a local Codex CLI. Enter a model ID or list models already installed on your local server. [Provider setup](docs/GETTING_STARTED.md#connect-a-model)
 
-Public sources are collected and cached locally. The current curation pipeline produces Korean source briefings; Codex translates them on demand and caches each language separately. URLs, citation IDs, and source dates are retained. New or changed text is translated as needed, and preparation or failure is shown explicitly.
+![Kachi AI settings with Ollama selected](docs/assets/kachi-ai-settings-en.png)
+
+Testing and automatic updates can incur charges. Your provider receives topic preferences and source excerpts. Keys are stored in plaintext in server-side SQLite. Protect the data directory and backups. Live collection needs internet access even with local inference.
+
+Public sources are collected and cached locally. The current curation pipeline produces Korean source briefings; the selected model translates them on demand and caches each language separately. URLs, citation IDs, and source dates are retained. New or changed text is translated as needed, and preparation or failure is shown explicitly.
 
 The reading workspace stores data in local SQLite. AI-generated descriptions are interpretations of collected material, not independent fact verification. Missing hardware, pricing, and licensing conditions are left unconfirmed rather than guessed. The current self-hosted workspace shares one save collection across devices connected to that instance.
 

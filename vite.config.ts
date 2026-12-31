@@ -10,6 +10,6 @@ export default defineConfig(({ mode }) => {
     define: { 'import.meta.env.VITE_KACHI_DEFAULT_LANGUAGE': JSON.stringify(language) },
     resolve: { alias: { '@': root } },
     build: { outDir: 'dist', emptyOutDir: true },
-    server: { host: '127.0.0.1', strictPort: true, fs: { deny: ['**/.env*', '**/.git/**', '**/*.sqlite*', '**/.runtime/**', '**/data/**'] } },
+    server: { host: '127.0.0.1', strictPort: true, fs: { deny: ['**/*.key','**/.env*', '**/.git/**', '**/*.sqlite*', '**/.runtime/**', '**/data/**'] } },
   };
 });

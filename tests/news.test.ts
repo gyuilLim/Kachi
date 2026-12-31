@@ -148,5 +148,5 @@ test('manual retry resumes curation while the source refresh is still in its one
  try{await service.collect();await curator.flush();assert.equal(service.get().curationError?.code,'auth');fail=false;service.get(true);await curator.flush();assert.equal(fetches,1);assert.equal(service.get().items.length,1);assert.equal(service.get().curationError,null);}finally{await service.shutdown();}
 }));
 test('news status describes authentication, limits and validation failures with recovery actions',()=>{
- assert.match(newsCurationMessage('auth'),/Codex.*인증/);assert.match(newsCurationMessage('rate-limit'),/사용 한도/);assert.match(newsCurationMessage('timeout'),/재시도/);assert.match(newsCurationMessage('validation'),/출처/);assert.match(newsCurationMessage(undefined),/다시 확인/);
+ assert.match(newsCurationMessage('auth'),/AI.*인증/);assert.match(newsCurationMessage('rate-limit'),/사용 한도/);assert.match(newsCurationMessage('timeout'),/재시도/);assert.match(newsCurationMessage('validation'),/출처/);assert.match(newsCurationMessage(undefined),/다시 확인/);
 });

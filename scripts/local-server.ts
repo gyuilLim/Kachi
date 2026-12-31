@@ -1,3 +1,4 @@
+import {configureAI,currentProvider} from '../lib/ai/settings.ts';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
@@ -35,7 +36,8 @@ const port = Number(option('--port', process.env.PORT || '3000'));
 const host = option('--host', process.env.KACHI_HOST || '127.0.0.1');
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Choose a port between 1024 and 65535.');
 const addresses = new Set(Object.values(networkInterfaces()).flatMap(values => values?.map(value => value.address) || []));
-if (!isIP(host) || !addresses.has(host)) throw new Error('Choose a local interface IP with --host or KACHI_HOST.');
+const container = host==='0.0.0.0' && process.env.KACHI_CONTAINER==='1' && args.includes('--production');
+if (!container && (!isIP(host) || !addresses.has(host))) throw new Error('Choose a local interface IP with --host or KACHI_HOST.');
 const allowedHosts = [host.includes(':') ? `[${host}]` : host];
 const production = args.includes('--production');
 const pages = new Set(['/', '/models', '/issues', '/news', '/topics', '/saved']);
@@ -52,7 +54,9 @@ const routes: Record<string, Partial<Record<string, (request: Request) => Promis
   '/api/research/agent': { POST: observeResearch },
 };
 getSqlite(); researchService();
+routes['/api/ai'] = configureAI(host,container,()=>{
 if (process.env.KACHI_DISABLE_BACKGROUND !== '1') { modelsFeed().start(); issuesFeed().start(); newsFeed().start(); topicsService().start(); }
+});
 let vite: ViteDevServer | undefined;
 const mime: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
 const server = createServer(async (incoming, outgoing) => {
@@ -66,6 +70,7 @@ const server = createServer(async (incoming, outgoing) => {
     const pathname = new URL(url).pathname;
     if (/^\/(?:data|\.runtime|\.git)(?:\/|$)|^\/\.env(?:\.|$)/.test(decodeURIComponent(pathname))) { reply(404, 'Not found.'); return; }
     if (pathname.startsWith('/api/')) {
+      if (!currentProvider() && routes[pathname] && !['/api/ai','/api/saved'].includes(pathname)) { reply(409, 'Connect an AI provider first.'); return; }
       const handler = routes[pathname]?.[incoming.method || 'GET'];
       if (!handler) { reply(routes[pathname] ? 405 : 404, 'Not found or unsupported method.'); return; }
       const chunks: Buffer[] = []; let size = 0;

@@ -72,7 +72,7 @@ export async function executeResearch(project: TrendingProject, id: string, sign
   try { result.synthesis = await summarizeResearch(project, result, isolated, signal, () => stage('요약의 한국어와 근거 링크를 확인하고 있어요.', { phase: 'verifying' })); }
   catch (error) {
     if (signal.aborted) throw error;
-    result.warning = '자료는 수집했지만 한국어 요약을 완료하지 못했어요. 서버의 Codex 연결 상태를 확인한 뒤 다시 조사해주세요.';
+    result.warning = '자료는 수집했지만 한국어 요약을 완료하지 못했어요. 서버의 AI 연결 상태를 확인한 뒤 다시 조사해주세요.';
     writeFileSync(join(work, 'evidence.json'), JSON.stringify(result), { mode: 0o600 });
   }
   finally { rmSync(isolated, { recursive: true, force: true }); }

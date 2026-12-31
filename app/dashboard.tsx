@@ -1,4 +1,7 @@
 'use client';
+import {useStatus, SettingsButton} from './ai-settings';
+import {Demo, savedDemo} from './demo';
+import type {Status} from '@/lib/ai/providers';
 import { t, tNode } from '@/lib/i18n/ui';
 import { useEffect, useState } from 'react';
 import { Bird, GitFork as Github, Globe2, Newspaper, Sparkles, Star, SlidersHorizontal } from 'lucide-react';
@@ -19,10 +22,14 @@ export default function Dashboard() {
 }
 function LocalizedDashboard() {
     const { language } = useLanguage();
-    return <SavedProvider key={language}><DashboardContent /></SavedProvider>;
+    const {status,error}=useStatus();
+    if (!status) return error ? <button onClick={()=>location.reload()}>{t('다시 확인')}</button> : null;
+    return <SavedProvider key={language} demo={status.demo}><DashboardContent status={status}/></SavedProvider>;
 }
-function DashboardContent() {
+function DashboardContent({status}:{status:Status}) {
+    const [ids,update]=useState(savedDemo);
     const saved = useSaved();
+    const count=status.demo?ids.length:saved.items.length;
     const [view, setView] = useState<View>(currentView);
     useEffect(() => {
         const back = () => setView(currentView());
@@ -52,10 +59,11 @@ function DashboardContent() {
 
       </nav>
       <LanguageControl />
-      <a className="cp-saved-link" href="/saved" onClick={event => navigate('saved', event)} aria-current={view === 'saved' ? 'page' : undefined} aria-label={t("스크랩{0}", saved.ready ? t(" {0}개", saved.items.length) : '')}><Star size={17} aria-hidden="true"/><span>{t("스크랩")}</span>{tNode(saved.items.length > 0 && <small>{tNode(saved.items.length)}</small>)}</a>
+      <SettingsButton status={status}/>
+      <a className="cp-saved-link" href="/saved" onClick={event => navigate('saved', event)} aria-current={view === 'saved' ? 'page' : undefined} aria-label={t("스크랩{0}", (saved.ready||status.demo) ? t(" {0}개", count) : '')}><Star size={17} aria-hidden="true"/><span>{t("스크랩")}</span>{tNode(count > 0 && <small>{tNode(count)}</small>)}</a>
     </header>
     <main id="main" className="main-content" tabIndex={-1}>
-      {tNode(view === 'saved' ? <SavedBriefing /> : view === 'models' ? <ModelsBriefing /> : view === 'issues' ? <IssuesBriefing /> : view === 'news' ? <NewsBriefing /> : view === 'topics' ? <TopicsBriefing /> : <GithubBriefing />)}
+      {status.demo && !['remote','ports'].includes(view) ? <Demo status={status} view={view} label={titles[view]} ids={ids} update={update}/> : tNode(view === 'saved' ? <SavedBriefing /> : view === 'models' ? <ModelsBriefing /> : view === 'issues' ? <IssuesBriefing /> : view === 'news' ? <NewsBriefing /> : view === 'topics' ? <TopicsBriefing /> : <GithubBriefing />)}
     </main>
   </div>;
 }

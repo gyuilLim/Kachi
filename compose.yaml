@@ -1,0 +1,18 @@
+services:
+  kachi:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:${KACHI_PORT:-3000}:3000"
+    volumes:
+      - kachi-data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/ai').then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+volumes:
+  kachi-data:

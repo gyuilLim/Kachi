@@ -6,12 +6,17 @@ Kachi は GitHub の人気プロジェクト、新モデルの発表、ニュー
 
 ## クイックスタート
 
-Node.js 22.18 以上、npm、Git、Codex が使える ChatGPT アカウントが必要です。
+キーなしでデモを試せます。歯車アイコンからモデルを接続すると最新の情報を取得できます。
+
+### Docker Compose
 
 ```sh
-npm install -g @openai/codex
-codex login
+git clone https://github.com/gyuilLim/Kachi.git
+cd Kachi
+docker compose up -d --build
 ```
+
+### Node.js 22.18+ · npm
 
 ```sh
 git clone https://github.com/gyuilLim/Kachi.git
@@ -22,6 +27,6 @@ npm start
 
 [http://localhost:3000](http://localhost:3000)
 
-画面上部で日本語を選びます。興味のあるトピックとキーワードを追加し、ニュース、論文、GitHub から情報源を選べます。☆ で記事を保存できます。Codex による初回の翻訳には数分かかることがあります。
+画面上部で日本語を選びます。興味のあるトピックとキーワードを追加し、ニュース、論文、GitHub から情報源を選べます。☆ で記事を保存できます。
 
 [Demo](docs/assets/kachi-demo-en.mp4) · [Setup guide (English)](docs/GETTING_STARTED.md)

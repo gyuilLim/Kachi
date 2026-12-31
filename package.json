@@ -1,0 +1,45 @@
+{
+  "name": "kachi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A self-hosted briefing reader for GitHub projects, model releases, and news.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gyuilLim/Kachi.git"
+  },
+  "scripts": {
+    "dev": "node scripts/run-local.mjs",
+    "build": "vite build --config vite.config.ts",
+    "start": "node scripts/run-local.mjs --production",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "research:install": "python3 scripts/install-research.py",
+    "doctor": "node --env-file-if-exists=.env.local scripts/doctor.mjs"
+  },
+  "dependencies": {
+    "@ag-ui/client": "1.0.4",
+    "@ag-ui/core": "1.0.4",
+    "@ag-ui/encoder": "1.0.4",
+    "fast-xml-parser": "5.12.2",
+    "linkedom": "0.18.15",
+    "lucide-react": "1.31.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "typescript": "5.9.3",
+    "vite": "8.4.6"
+  },
+  "overrides": {
+    "domutils": "4.1.0"
+  }
+}

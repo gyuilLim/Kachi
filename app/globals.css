@@ -1,0 +1,16 @@
+:root { --paper:#f0eee9; --surface:#fffefb; --ink:#302726; --muted:#6c5650; --line:#d8ccc5; --accent:#bb2649; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:'DM Sans','Noto Sans KR',system-ui,sans-serif; font-size:14px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+button,input,textarea,select { font:inherit; color:inherit; }
+button,a,input,textarea,select { -webkit-tap-highlight-color:transparent; }
+button { cursor:pointer; border:0; background:none; color:inherit; }
+button:disabled { cursor:wait; opacity:.55; }
+a { color:inherit; text-decoration:none; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+h1,h2,h3,h4,p { margin:0; }
+svg { flex-shrink:0; stroke-width:1.7; }
+.brand-mark { display:flex; align-items:center; justify-content:center; border-radius:8px; background:var(--accent); color:#fff; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.spin { animation:kachi-spin 1s linear infinite; }
+@keyframes kachi-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }

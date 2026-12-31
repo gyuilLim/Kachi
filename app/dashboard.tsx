@@ -1,0 +1,59 @@
+'use client';
+import { t, tNode } from '@/lib/i18n/ui';
+import { useEffect, useState } from 'react';
+import { Bird, GitFork as Github, Globe2, Newspaper, Sparkles, Star } from 'lucide-react';
+import SavedBriefing from './saved-briefing';
+import { SavedProvider, useSaved } from './saved-context';
+import GithubBriefing from './github-briefing';
+import ModelsBriefing from './models-briefing';
+import IssuesBriefing from './issues-briefing';
+import NewsBriefing from './news-briefing';
+import { LanguageControl, LanguageProvider, useLanguage } from './i18n-context';
+const paths = { github: '/', models: '/models', issues: '/issues', news: '/news', saved: '/saved' } as const;
+const titles = { github: 'GitHub Trending', models: 'Model Updates', issues: 'AI Briefing', news: 'News Briefing', saved: '스크랩' } as const;
+type View = keyof typeof paths;
+const currentView = (): View => (Object.keys(paths) as View[]).find(view => paths[view] === window.location.pathname) || 'github';
+export default function Dashboard() {
+    return <LanguageProvider><LocalizedDashboard /></LanguageProvider>;
+}
+function LocalizedDashboard() {
+    const { language } = useLanguage();
+    return <SavedProvider key={language}><DashboardContent /></SavedProvider>;
+}
+function DashboardContent() {
+    const saved = useSaved();
+    const [view, setView] = useState<View>(currentView);
+    useEffect(() => {
+        const back = () => setView(currentView());
+        window.addEventListener('popstate', back);
+        return () => window.removeEventListener('popstate', back);
+    }, []);
+    useEffect(() => { document.title = t("{0} · 까치", titles[view]); }, [view]);
+    function navigate(next: View, event: React.MouseEvent<HTMLAnchorElement>) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
+            return;
+        event.preventDefault();
+        window.history.pushState(null, '', paths[next]);
+        window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
+        setView(next);
+        window.scrollTo(0, 0);
+    }
+    return <div className="app-shell simple-shell reading-mode">
+    <a className="skip-to-content" href="#main">{t("본문으로 건너뛰기")}</a>
+    <header className="simple-header">
+      <a className="simple-brand" href="/" onClick={event => navigate('github', event)} aria-label={t("까치 홈")}><span className="brand-mark"><Bird size={19}/></span><span>{t("까치")}</span></a>
+      <nav aria-label={t("주 메뉴")}>
+        <a href="/" onClick={event => navigate('github', event)} aria-current={view === 'github' ? 'page' : undefined}><Github size={16}/><span>GitHub Trending</span></a>
+        <a href="/models" onClick={event => navigate('models', event)} aria-current={view === 'models' ? 'page' : undefined}><Sparkles size={16}/><span>Model Updates</span></a>
+        <a href="/issues" onClick={event => navigate('issues', event)} aria-current={view === 'issues' ? 'page' : undefined}><Newspaper size={16}/><span>AI Briefing</span></a>
+        <a href="/news" onClick={event => navigate('news', event)} aria-current={view === 'news' ? 'page' : undefined}><Globe2 size={16}/><span>News Briefing</span></a>
+
+      </nav>
+      <LanguageControl />
+      <a className="cp-saved-link" href="/saved" onClick={event => navigate('saved', event)} aria-current={view === 'saved' ? 'page' : undefined} aria-label={t("스크랩{0}", saved.ready ? t(" {0}개", saved.items.length) : '')}><Star size={17} aria-hidden="true"/><span>{t("스크랩")}</span>{tNode(saved.items.length > 0 && <small>{tNode(saved.items.length)}</small>)}</a>
+    </header>
+    <main id="main" className="main-content" tabIndex={-1}>
+      {tNode(view === 'saved' ? <SavedBriefing /> : view === 'models' ? <ModelsBriefing /> : view === 'issues' ? <IssuesBriefing /> : view === 'news' ? <NewsBriefing /> : <GithubBriefing />)}
+    </main>
+  </div>;
+}

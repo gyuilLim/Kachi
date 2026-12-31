@@ -1,0 +1,11 @@
+import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const bundledNode = fileURLToPath(new URL('../node_modules/node/bin/node', import.meta.url));
+const binary = existsSync(bundledNode) ? bundledNode : process.execPath;
+const args = ['--experimental-strip-types', ...(existsSync(root + '.env.local') ? ['--env-file=.env.local'] : []), 'scripts/local-server.ts', ...process.argv.slice(2)];
+const child = spawn(binary, args, { cwd: root, stdio: 'inherit', env: process.env });
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => child.kill(signal));
+child.on('exit', code => process.exit(code ?? 0));
+child.on('error', () => { console.error('Could not start Kachi. Run npm ci first.'); process.exit(1); });

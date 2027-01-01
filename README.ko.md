@@ -6,7 +6,16 @@
 
 ![까치 표지](docs/assets/kachi-cover.png)
 
-GitHub 프로젝트·새 모델·뉴스와 **내가 추가한 관심 분야**를 근거와 함께 읽고 저장하는 자체 호스팅 브리핑 도구입니다. 코드를 내려받아 각자의 컴퓨터에서 실행합니다.
+<p align="center">
+  <a href="https://github.com/gyuilLim/Kachi/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/gyuilLim/Kachi?style=flat-square" /></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/gyuilLim/Kachi?style=flat-square" /></a>
+  <a href="https://github.com/gyuilLim/Kachi/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/gyuilLim/Kachi/ci.yml?branch=main&amp;label=CI&amp;style=flat-square" /></a>
+  <a href="https://github.com/gyuilLim/Kachi/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/gyuilLim/Kachi?style=flat-square" /></a>
+  <a href="compose.yaml"><img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square" /></a>
+  <a href="README.md"><img alt="10 languages" src="https://img.shields.io/badge/languages-10-A42248?style=flat-square" /></a>
+</p>
+
+까치는 GitHub Trending 프로젝트의 README를 읽고 **어떤 도구인지, 언제 쓰는지, 실행에 무엇이 필요한지** 정리합니다. 근거를 확인하고 별표를 눌러 저장하세요. 내 컴퓨터에서 새 모델과 뉴스, 관심 분야도 함께 받아볼 수 있습니다.
 
 ## 실제 사용 화면
 
@@ -98,4 +107,6 @@ AI 설명은 수집 자료의 정리이며 독립적인 사실 검증이 아닙�
 
 한 인스턴스는 신뢰할 수 있는 단일 작업 공간입니다. 공용 인터넷에 그대로 노출하지 말고, 개인 기기 간 접근에는 신뢰하는 사설 네트워크를 사용하세요. 자세한 설정·개발 검증은 [영문 README](README.md), 접근 범위는 [SECURITY.md](SECURITY.md)를 참고하세요.
 
-프로젝트 코드의 라이선스는 아직 미지정입니다. 의존성·화면 이미지의 권리는 [제3자 고지](docs/THIRD_PARTY_NOTICES.md)에 별도로 기록합니다.
+[기여 가이드](CONTRIBUTING.md) · [변경 이력](CHANGELOG.md)
+
+까치 코드는 [MIT 라이선스](LICENSE)로 배포합니다. 의존성·화면 이미지의 권리는 [제3자 고지](docs/THIRD_PARTY_NOTICES.md)에 별도로 기록합니다.

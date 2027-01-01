@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest a change to Kachi and explain who would use it.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe where you get stuck today. Use a public or fictional example.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen?
+      description: Explain how you would use the feature and what success looks like.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or workarounds
+      description: What have you tried? Mention any impact on privacy, provider costs or accessibility.

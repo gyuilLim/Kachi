@@ -1,7 +1,25 @@
 {
-  "description": "Your interests, briefed. A self-hosted reader for GitHub trends, model releases, news, and custom topics—with sources, translation, and bookmarks.",
+  "description": "A self-hosted AI reader that explains GitHub Trending projects, tracks model releases and follows your interests. Bring your own LLM. Read in 10 languages.",
   "topics": [
-    "ai", "briefing", "news-aggregator", "news-reader", "github-trending",
-    "rss", "self-hosted", "codex", "personalization", "bookmarks", "react", "typescript"
+    "ai",
+    "briefing",
+    "news-aggregator",
+    "news-reader",
+    "github-trending",
+    "rss",
+    "self-hosted",
+    "codex",
+    "personalization",
+    "bookmarks",
+    "react",
+    "typescript",
+    "ollama",
+    "docker",
+    "llm",
+    "local-first",
+    "ai-news",
+    "news-summarization",
+    "byom",
+    "developer-tools"
   ]
 }

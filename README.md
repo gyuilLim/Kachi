@@ -2,13 +2,22 @@
   <img src="docs/assets/kachi-cover.png" alt="Kachi — Understand what’s worth reading. Keep what matters." width="100%" />
 </p>
 
-<p align="center"><b>Your interests, briefed. A self-hosted reader for GitHub projects, model releases, news, and your own topics—with sources.</b></p>
+<p align="center">
+  <a href="https://github.com/gyuilLim/Kachi/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/gyuilLim/Kachi?style=flat-square" /></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/gyuilLim/Kachi?style=flat-square" /></a>
+  <a href="https://github.com/gyuilLim/Kachi/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/gyuilLim/Kachi/ci.yml?branch=main&amp;label=CI&amp;style=flat-square" /></a>
+  <a href="https://github.com/gyuilLim/Kachi/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/gyuilLim/Kachi?style=flat-square" /></a>
+  <a href="compose.yaml"><img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square" /></a>
+  <a href="README.md"><img alt="10 languages" src="https://img.shields.io/badge/languages-10-A42248?style=flat-square" /></a>
+</p>
+
+<p align="center"><b>GitHub Trending, actually explained.</b><br />Follow your interests. Bring your own AI.</p>
 <p align="center">English · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.tr.md">Türkçe</a></p>
-<p align="center"><a href="#quick-start">Quick start</a> · <a href="docs/GETTING_STARTED.md">User guide</a> · <a href="docs/GETTING_STARTED.md#troubleshooting">Troubleshooting</a></p>
+<p align="center"><a href="#quick-start">Quick start</a> · <a href="#see-it-in-action">Demo</a> · <a href="CONTRIBUTING.md">Contribute</a> · <a href="docs/GETTING_STARTED.md">User guide</a> · <a href="docs/GETTING_STARTED.md#troubleshooting">Troubleshooting</a></p>
 
-GitHub descriptions are often slogans. Model launches mix useful changes with marketing. News spreads across dozens of tabs.
+Kachi reads a project's README and explains what it does, when to use it and what you need to run it. Check the source behind each claim and star the projects you want to revisit.
 
-Kachi helps you understand what a project actually does, follow topics you care about, inspect the evidence behind a summary, and save the discoveries you want to revisit. Download the code and run it on your own computer.
+Run Kachi on your own computer to follow model releases, news and topics you choose. Try the sample briefings without an API key, then connect a local model or a cloud provider for live updates.
 
 ## See it in action
 
@@ -59,7 +68,7 @@ Port 3000 is a configurable default. If it is busy, use `npm start -- --port 300
 
 **Add your own interests, without editing code or installing a skill.** Open **My Topics**, give a topic a name, add search keywords, and describe what you want to hear about. Choose news, research papers, GitHub projects, or a combination.
 
-For example, follow **Robotics** for product launches and practical research, or **Climate & Energy** for policy and technology developments. Each topic gets a source-linked briefing in the same reading workspace, with English/Korean translation, highlights, and saved stories.
+For example, follow **Robotics** for product launches and practical research, or **Climate & Energy** for policy and technology developments. Each topic gets a source-linked briefing in the same reading workspace, with translation across 10 languages, highlights, and saved stories.
 
 ![Kachi My Topics setup in English](docs/assets/kachi-topics-en.png)
 
@@ -95,7 +104,7 @@ Topics live in your local database and update while your server is running. Add 
 
 ## Save now, read later
 
-Saved items keep the explanation, checked highlights, references, and save time. View the same snapshot in either language and filter saved items by section. Cached images can expire; saved text and source links remain.
+Saved items keep the explanation, checked highlights, references, and save time. View the same snapshot in any supported language and filter saved items by section. Cached images can expire; saved text and source links remain.
 
 ![Kachi Saved items in English](docs/assets/kachi-saved-en.png)
 
@@ -130,7 +139,7 @@ No environment file is required. To customize defaults, copy `.env.example` to `
 | `VITE_KACHI_DEFAULT_LANGUAGE` | Build default: `en` or `ko` | `en` |
 | `KACHI_RESEARCH_PYTHON` | Optional research Python executable | Auto-detected |
 
-The language selector overrides the build default for each browser. Both languages use the same saved collection. Back up the data directory to retain your saved items; it is not part of the repository.
+The language selector overrides the build default for each browser. All 10 languages use the same saved collection. Back up the data directory to retain your saved items; it is not part of the repository.
 
 Kachi is a single trusted workspace, not a public multi-user service. For access from your other devices, use a trusted private network and explicitly bind to that interface's IP with `--host`. See [SECURITY.md](SECURITY.md).
 
@@ -160,10 +169,12 @@ The tests use isolated temporary databases and fake model responses; they do not
 
 ## Scope and contributions
 
+[Contributing guide](CONTRIBUTING.md) · [Report a bug or request a feature](https://github.com/gyuilLim/Kachi/issues/new/choose) · [Changelog](CHANGELOG.md)
+
 The public edition includes four built-in briefing feeds, custom topics, and saved items. Reports about broken feeds, unclear explanations, installation problems, and mobile reading are useful. Include the affected section, source URL, and steps to reproduce. Do not include account credentials or private local data.
 
 ## License and attribution
 
-A license for the project code has not been selected yet. Dependency licenses and screenshot attribution are recorded in [third-party notices](docs/THIRD_PARTY_NOTICES.md).
+Kachi code is available under the [MIT License](LICENSE). Dependency licenses and screenshot attribution are recorded in [third-party notices](docs/THIRD_PARTY_NOTICES.md).
 
 If Kachi helps you find something useful, consider starring the project.

@@ -1,6 +1,7 @@
 {
   "name": "kachi",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "description": "A self-hosted briefing reader for GitHub projects, model releases, and news.",
   "type": "module",

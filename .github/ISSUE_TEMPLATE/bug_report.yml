@@ -1,0 +1,50 @@
+name: Bug report
+description: Report an installation, feed, translation or reading problem.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security issues, follow [SECURITY.md](https://github.com/gyuilLim/Kachi/blob/main/SECURITY.md).
+        Remove keys, cookies, private URLs, personal topics and account details from all examples.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: installation
+    attributes:
+      label: Installation
+      options: ["Docker Compose", "Node.js", "Other"]
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system, browser and display language
+      placeholder: macOS, Safari, English
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: AI provider and model or demo mode
+      description: Include the model name only. Never paste credentials.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the section and a public source link if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+      description: Describe what changed. Add a redacted screenshot or error message if helpful.
+    validations:
+      required: true

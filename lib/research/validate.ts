@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { briefingLanguage, inBriefingLanguage } from '../i18n/briefing.ts';
 import type { ResearchEvidence, ResearchResult, ResearchSynthesis } from './types.ts';
 
 const claim = z.object({ text: z.string().min(1).max(1600), sourceIds: z.array(z.string()).max(12) }).strict();
@@ -9,14 +10,15 @@ export const synthesisSchema = z.object({
 }).strict();
 
 // Model output never supplies a navigable URL. Every citation resolves to an engine evidence ID.
-export function validateSynthesis(input: unknown, evidence: ResearchEvidence[]): ResearchSynthesis {
+export function validateSynthesis(input: unknown, evidence: ResearchEvidence[], language = briefingLanguage()): ResearchSynthesis {
+  const readable = (text: string) => language === 'ko' ? /[가-힣]/.test(text) : inBriefingLanguage(text, language);
   const result = synthesisSchema.parse(input);
   const ids = new Set(evidence.map(e => e.id));
   const sourceIds = new Set(result.sources.map(s => s.id));
   if (sourceIds.size !== result.sources.length || result.sources.some(s => !ids.has(s.id))) throw new Error('요약의 출처가 수집한 자료와 일치하지 않아요.');
-  if (result.sources.some(s => !/[가-힣]/.test(s.title))) throw new Error('출처 제목의 한국어 번역을 확인하지 못했어요.');
+  if (result.sources.some(s => !readable(s.title))) throw new Error('출처 제목의 한국어 번역을 확인하지 못했어요.');
   for (const item of [result.overview, ...result.changes, ...result.experiences, ...result.caveats, result.attention]) {
-    if (!/[가-힣]/.test(item.text)) throw new Error('한국어 요약을 확인하지 못했어요.');
+    if (!readable(item.text)) throw new Error('한국어 요약을 확인하지 못했어요.');
     if (item.sourceIds.some(id => !ids.has(id) || !sourceIds.has(id))) throw new Error('요약에 확인하지 못한 출처가 포함됐어요.');
   }
   if (result.overview.sourceIds.length === 0 || [...result.changes, ...result.experiences, ...result.caveats].some(c => !c.sourceIds.length)) throw new Error('요약의 근거가 비어 있어요.');

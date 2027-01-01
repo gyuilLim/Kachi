@@ -7,7 +7,6 @@ import { activeStatuses } from '../../../lib/research/types.ts';
 import { repositorySchema as repo } from '../../../lib/research/input.ts';
 
 function localizeState(state: ResearchState, request: Request): ResearchState {
-  if (requestLanguage(request) === 'ko') return state;
   const translated = contentTranslations().annotate({ state, localization: undefined }, requestLanguage(request));
   return { ...translated.state, localization: translated.localization };
 }

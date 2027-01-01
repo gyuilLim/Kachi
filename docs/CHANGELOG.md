@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Choose the language the model writes briefings in, Korean or English, in AI settings. English readers no longer need a translation step. Korean remains the default.
+
 ## v0.1.0 — First Flight 🐦 · 2027-01-01
 
 Kachi’s first public release explains GitHub Trending projects using their READMEs. See how a project works, check its sources and save it alongside news and model releases.

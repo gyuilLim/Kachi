@@ -36,9 +36,10 @@ Open **[http://localhost:3000](http://localhost:3000)**. `localhost` means the c
 ## Connect a model
 
 1. Open the settings gear. For a cloud provider, enter the exact model ID and your own API key. For Qwen, check your regional or workspace base URL. Custom endpoints must support Chat Completions. Enter the base URL including any version prefix, without the final /chat/completions.
-2. For Ollama or LM Studio, start the server and install a model first. Select **List models**. Kachi never downloads model weights. Choose a model that follows JSON instructions and understands Korean as well as your display language.
+2. For Ollama or LM Studio, start the server and install a model first. Select **List models**. Kachi never downloads model weights. Choose a model that follows JSON instructions and understands the briefing language as well as your display language.
 3. **Test connection** requests a small JSON object. Codex checks login status only. **Connect and save** reuses a successful test for two minutes when settings match. Saving replaces the previous server-wide configuration and starts live collection. Cached stories remain available. The test cannot guarantee quality on longer inputs. Testing, translations and automatic updates may cost money.
-4. The API key is stored in plaintext in SQLite. Protect the database and backups. When binding a native installation to a private interface, enter the contents of ai-admin.key in the data directory to change settings. This protects AI configuration only. Keep the entire instance on a trusted network.
+4. **Briefing language** sets the language the model writes in: Korean (default) or English. Reading in another language adds translation requests, so choose English if you read in English. Changing it rewrites current stories, which uses the provider again. Saved stories and the briefings of the previous language are kept.
+5. The API key is stored in plaintext in SQLite. Protect the database and backups. When binding a native installation to a private interface, enter the contents of ai-admin.key in the data directory to change settings. This protects AI configuration only. Keep the entire instance on a trusted network.
 
 ### Docker Compose
 

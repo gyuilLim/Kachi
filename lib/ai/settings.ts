@@ -8,6 +8,7 @@ import { json } from '../pigeon/server.ts';
 import { ProcessFailure } from '../research/process-error.ts';
 import { defaultBase, editable, local, providers, type Configuration, type Status } from './providers.ts';
 import { generate, models } from './http.ts';
+import { briefingLanguages, setBriefingLanguage } from '../i18n/briefing.ts';
 
 const codex: Configuration = { provider: 'codex', key: '', model: '', base: '' };
 let active: Configuration | null = codex;
@@ -33,6 +34,7 @@ const input = z
       .regex(/^[!-~]*$/),
     reuse: z.boolean(),
     admin: z.string().max(128).optional(),
+    briefing: z.enum(briefingLanguages).optional(),
   })
   .strict();
 
@@ -42,7 +44,8 @@ export function parseConfig(
   container: boolean,
 ): Configuration {
   const { provider, model } = data;
-  if (provider === 'codex') return codex;
+  const briefing = data.briefing ?? previous?.briefing ?? 'ko';
+  if (provider === 'codex') return { ...codex, briefing };
   const base = editable(provider) ? data.base.replace(/\/+$/, '') : defaultBase(provider, container);
   const url = new URL(base);
   const loopback = [
@@ -69,7 +72,7 @@ export function parseConfig(
     throw new Error();
   const key = data.reuse ? previous!.key : data.key;
   if (!key && !local(provider) && provider !== 'custom') throw new ProcessFailure('auth');
-  return { provider, model, base, key };
+  return { provider, model, base, key, briefing };
 }
 
 export function configureAI(host: string, container: boolean, start: () => void) {
@@ -82,6 +85,7 @@ export function configureAI(host: string, container: boolean, start: () => void)
     : signedIn || db.prepare('SELECT 1 FROM saved_items LIMIT 1').get()
       ? codex
       : null;
+  setBriefingLanguage(active?.briefing ?? 'ko');
   const remote = !container && !['127.0.0.1', '::1'].includes(host);
   let secret = '';
   if (remote) {
@@ -96,8 +100,8 @@ export function configureAI(host: string, container: boolean, start: () => void)
   }
   if (active) start();
   const status = (): Status => {
-    const { provider, model, base, key } = active ?? codex;
-    return { provider, model, base, hasKey: Boolean(key), demo: !active, remote, signedIn, container };
+    const { provider, model, base, key, briefing = 'ko' } = active ?? codex;
+    return { provider, model, base, briefing, hasKey: Boolean(key), demo: !active, remote, signedIn, container };
   };
   let busy = false;
   let verified: { config: string; until: number } | undefined;
@@ -122,10 +126,12 @@ export function configureAI(host: string, container: boolean, start: () => void)
           return json({ models: await models(config, signal) });
         }
         const serialized = JSON.stringify(config);
+        // The briefing language does not affect whether the connection works.
+        const connection = JSON.stringify({ ...config, briefing: undefined });
         if (config.provider === 'codex') {
           signedIn = loggedIn();
           if (!signedIn) throw new ProcessFailure('auth');
-        } else if (data.action === 'test' || verified?.config !== serialized || verified.until < Date.now()) {
+        } else if (data.action === 'test' || verified?.config !== connection || verified.until < Date.now()) {
           const result = await generate(
             config,
             'Return exactly {"ok":true}',
@@ -139,13 +145,14 @@ export function configureAI(host: string, container: boolean, start: () => void)
           );
           if (result.ok !== true || Object.keys(result).length !== 1)
             throw new ProcessFailure('invalid-output');
-          verified = { config: serialized, until: Date.now() + 120000 };
+          verified = { config: connection, until: Date.now() + 120000 };
         }
         if (data.action === 'save') {
           request.signal.throwIfAborted();
           db.prepare('INSERT OR REPLACE INTO ai_settings VALUES(1,?)').run(serialized);
           const first = !active;
           active = config;
+          setBriefingLanguage(config.briefing ?? 'ko');
           verified = undefined;
           if (first) start();
         }

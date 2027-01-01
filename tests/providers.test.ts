@@ -41,6 +41,7 @@ test('API adapters send the selected protocol and decode a JSON object', async (
     } else if (provider === 'anthropic') {
       assert.equal(headers.get('x-api-key'), sample.key);
       assert.equal(url, base + '/messages');
+      assert.equal(body.max_tokens, 32000);
     } else {
       assert.equal(headers.get('authorization'), 'Bearer ' + sample.key);
       assert.equal(url, base + '/chat/completions');

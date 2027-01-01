@@ -122,7 +122,7 @@ Use the list and detail pane side by side on desktop, or switch between them on 
 
 Testing and automatic updates can incur charges. Your provider receives topic preferences and source excerpts. Keys are stored in plaintext in server-side SQLite. Protect the data directory and backups. Live collection needs internet access even with local inference.
 
-Public sources are collected and cached locally. The current curation pipeline produces Korean source briefings; the selected model translates them on demand and caches each language separately. URLs, citation IDs, and source dates are retained. New or changed text is translated as needed, and preparation or failure is shown explicitly.
+Public sources are collected and cached locally. The selected model writes source briefings in Korean by default, or in English if you change **Briefing language** in **AI settings**. Other display languages are translated on demand and cached separately. URLs, citation IDs, and source dates are retained. New or changed text is translated as needed, and preparation or failure is shown explicitly.
 
 The reading workspace stores data in local SQLite. AI-generated descriptions are interpretations of collected material, not independent fact verification. Missing hardware, pricing, and licensing conditions are left unconfirmed rather than guessed. The current self-hosted workspace shares one save collection across devices connected to that instance.
 

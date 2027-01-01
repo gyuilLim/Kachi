@@ -32,6 +32,7 @@ const schema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('issues'), item: issue }).strict(),
   z.object({ kind: z.literal('news'), item: news }).strict(),
   z.object({ kind: z.literal('topics'), item: z.object({ ...illustrated, id, topicId: id, topicName: short, title: short, summary: text, why: text, caveat: optionalText, publishedAt: date, updatedAt: date, sources: z.array(z.object({ id, kind: z.enum(['news', 'research', 'github']), title: short, url, publisher: short, publishedAt: date, excerpt: text.transform(() => ''), coverage: z.enum(['headline', 'abstract', 'metadata']) })).min(1).max(6) }) }).strict(),
+  z.object({ kind: z.literal('repos'), item: z.object({ ...illustrated, id, repoId: id, repo: short, kind: z.enum(['release', 'commits']), name: short, version: short.nullable(), summary: text, points: strings, caveat: optionalText, impact: z.enum(['breaking', 'security', 'features', 'fixes', 'maintenance']).nullable(), status: z.enum(['completed', 'failed']), publishedAt: date, sources: z.array(z.object({ originalTitle: short, url, publishedAt: date })).min(1).max(30) }) }).strict(),
 ]);
 export function validateSave(input: unknown): SaveInput { return schema.parse(input); }
-export const savedKey = z.string().min(1).max(700).regex(/^(github|models|issues|news|topics):.+$/);
+export const savedKey = z.string().min(1).max(700).regex(/^(github|models|issues|news|topics|repos):.+$/);

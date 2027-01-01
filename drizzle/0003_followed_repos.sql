@@ -1,0 +1,1 @@
+CREATE TABLE followed_repos (id TEXT PRIMARY KEY NOT NULL, name_key TEXT NOT NULL UNIQUE, definition TEXT NOT NULL);

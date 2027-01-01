@@ -10,9 +10,10 @@ import { ModelDetail } from './models-briefing';
 import { IssueDetail } from './issues-briefing';
 import { NewsDetail } from './news-briefing';
 import { TopicDetail } from './topics-briefing';
+import { RepoDetail } from './repos-briefing';
 import { savedLabels, type SavedIndex, type SavedItem } from '@/lib/saved/types';
 import { readerFilter } from '@/lib/reading/history';
-const filters = ['all', 'github', 'models', 'issues', 'news', 'topics'] as const;
+const filters = ['all', 'github', 'models', 'issues', 'news', 'topics', 'repos'] as const;
 type Filter = typeof filters[number];
 const time = (value: string) => new Date(value).toLocaleString(localeCode(), { timeZone: 'Asia/Seoul', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 export default function SavedBriefing() {
@@ -53,6 +54,6 @@ function SavedDetail({ entry }: {
     return <>
     <div className="cp-snapshot-heading"><p><time dateTime={entry.savedAt}>{tNode(time(entry.savedAt))}</time>{" " + t("저장본")}</p><SaveButton id={entry.id} title={entry.title}/></div>
     <p className="cp-snapshot-note">{t("저장 당시의 내용이에요. 이후 변경 사항은 원문에서 확인하세요.")}</p>
-    {tNode(error ? <div className="cp-message" role="alert"><p>{tNode(error)}</p><button className="cp-button" onClick={() => setRevision(n => n + 1)}>{t("다시 확인")}</button></div> : !item ? <p className="cp-status" role="status"><LoaderCircle size={16} className="spin"/>{t("저장한 내용을 불러오고 있어요.")}</p> : <TranslationGate item={item.item} sourceUrl={savedPreview(item).sourceUrl}>{item.kind === 'github' ? <ProjectDetail project={item.item} period={item.period} showResearch={false} snapshot/> : item.kind === 'models' ? <ModelDetail item={item.item} snapshot/> : item.kind === 'issues' ? <IssueDetail item={item.item}/> : item.kind === 'topics' ? <TopicDetail item={item.item}/> : <NewsDetail item={item.item}/>}</TranslationGate>)}
+    {tNode(error ? <div className="cp-message" role="alert"><p>{tNode(error)}</p><button className="cp-button" onClick={() => setRevision(n => n + 1)}>{t("다시 확인")}</button></div> : !item ? <p className="cp-status" role="status"><LoaderCircle size={16} className="spin"/>{t("저장한 내용을 불러오고 있어요.")}</p> : <TranslationGate item={item.item} sourceUrl={savedPreview(item).sourceUrl}>{item.kind === 'github' ? <ProjectDetail project={item.item} period={item.period} showResearch={false} snapshot/> : item.kind === 'models' ? <ModelDetail item={item.item} snapshot/> : item.kind === 'issues' ? <IssueDetail item={item.item}/> : item.kind === 'topics' ? <TopicDetail item={item.item}/> : item.kind === 'repos' ? <RepoDetail item={item.item}/> : <NewsDetail item={item.item}/>}</TranslationGate>)}
   </>;
 }

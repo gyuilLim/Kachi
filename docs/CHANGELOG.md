@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Follow up to 20 public GitHub repositories in **Followed Repos** and read what changed in each new release, with breaking changes and security fixes marked. New commits and pre-releases are optional per repository.
+- Choose the language the model writes briefings in, Korean or English, in AI settings. English readers no longer need a translation step. Korean remains the default.
+- Claude replies are no longer cut off at 8192 tokens, which made larger news briefings fail.
+
 ## v0.1.0 — First Flight 🐦 · 2027-01-01
 
 Kachi’s first public release explains GitHub Trending projects using their READMEs. See how a project works, check its sources and save it alongside news and model releases.

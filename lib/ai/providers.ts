@@ -1,3 +1,5 @@
+import type { BriefingLanguage } from '../i18n/briefing.ts';
+
 export const providers = {
   codex: 'Codex CLI',
   openai: 'OpenAI',
@@ -11,8 +13,9 @@ export const providers = {
   custom: 'OpenAI-compatible',
 } as const;
 export type Provider = keyof typeof providers;
-export type Configuration = { provider: Provider; model: string; base: string; key: string };
+export type Configuration = { provider: Provider; model: string; base: string; key: string; briefing?: BriefingLanguage };
 export type Status = Omit<Configuration, 'key'> & {
+  briefing: BriefingLanguage;
   demo: boolean;
   remote: boolean;
   hasKey: boolean;

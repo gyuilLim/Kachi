@@ -36,9 +36,10 @@ Open **[http://localhost:3000](http://localhost:3000)**. `localhost` means the c
 ## Connect a model
 
 1. Open the settings gear. For a cloud provider, enter the exact model ID and your own API key. For Qwen, check your regional or workspace base URL. Custom endpoints must support Chat Completions. Enter the base URL including any version prefix, without the final /chat/completions.
-2. For Ollama or LM Studio, start the server and install a model first. Select **List models**. Kachi never downloads model weights. Choose a model that follows JSON instructions and understands Korean as well as your display language.
+2. For Ollama or LM Studio, start the server and install a model first. Select **List models**. Kachi never downloads model weights. Choose a model that follows JSON instructions and understands the briefing language as well as your display language.
 3. **Test connection** requests a small JSON object. Codex checks login status only. **Connect and save** reuses a successful test for two minutes when settings match. Saving replaces the previous server-wide configuration and starts live collection. Cached stories remain available. The test cannot guarantee quality on longer inputs. Testing, translations and automatic updates may cost money.
-4. The API key is stored in plaintext in SQLite. Protect the database and backups. When binding a native installation to a private interface, enter the contents of ai-admin.key in the data directory to change settings. This protects AI configuration only. Keep the entire instance on a trusted network.
+4. **Briefing language** sets the language the model writes in: Korean (default) or English. Reading in another language adds translation requests, so choose English if you read in English. Changing it rewrites current stories, which uses the provider again. Saved stories and the briefings of the previous language are kept.
+5. The API key is stored in plaintext in SQLite. Protect the database and backups. When binding a native installation to a private interface, enter the contents of ai-admin.key in the data directory to change settings. This protects AI configuration only. Keep the entire instance on a trusted network.
 
 ### Docker Compose
 
@@ -67,6 +68,16 @@ You can keep up to 8 topics in **My Topics**. Edit a topic to change its focus o
 While the server runs, topics check for updates every 15 minutes and select up to 8 relevant stories from the last 7 days. A manual refresh is limited to one attempt per minute. Results depend on available sources, not an exhaustive web search: news evidence is a Google News headline, research evidence is an arXiv abstract, and project evidence is a GitHub repository description. The UI labels these limits and shows source failures. If a refresh fails, the last prepared briefing is kept.
 
 Topic names, focus, keywords, and collected public evidence are supplied to your selected provider for curation. Source material is treated as data, with no tools or user-authored code executed. This feature is configured inside Kachi and does not require an agent skill. Optional last30days research remains a separate feature for GitHub projects.
+
+## Follow repositories
+
+1. Open **Followed Repos** and select **Follow a repo**.
+2. Enter an address such as `https://github.com/caddyserver/caddy`, or just `caddyserver/caddy`.
+3. Releases are always summarized. Optionally include a daily summary of new commits, or pre-releases such as betas and release candidates.
+
+Each update says what changed, lists the key changes and shows what the release notes ask you to check before upgrading. Breaking changes and security fixes are marked. Summaries use only the release notes or commit messages, so check the linked source before a risky upgrade.
+
+You can follow up to 20 public repositories. Kachi checks GitHub's public Atom feeds every hour. This needs no GitHub token and does not use the API rate limit. The first check summarizes the 3 latest releases, with one model request each. After that, only new or edited releases are summarized, plus at most one commit summary a day, covering up to the 20 newest commits. Email addresses are removed from the text before it is sent to your provider. Unfollowing a repository keeps the updates in **Saved**.
 
 ## Choose a port
 

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Settings, X, LoaderCircle } from 'lucide-react';
 import { t } from '@/lib/i18n/ui';
+import { languages } from '@/lib/i18n/languages';
+import { briefingLanguages, type BriefingLanguage } from '@/lib/i18n/briefing';
 import { providers, defaultBase, editable, local, type Provider, type Status } from '@/lib/ai/providers';
 import './ai.css';
 
@@ -52,6 +54,7 @@ function SettingsDialog({ status, close }: { status: Status; close: () => void }
   const [key, setKey] = useState(''),
     [admin, setAdmin] = useState(''),
     [model, setModel] = useState(status.model);
+  const [briefing, setBriefing] = useState<BriefingLanguage>(status.briefing);
   const [models, setModels] = useState<string[]>([]);
   const [busy, setBusy] = useState(false),
     [notice, setNotice] = useState(''),
@@ -83,7 +86,7 @@ function SettingsDialog({ status, close }: { status: Status; close: () => void }
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-Kachi': 'settings' },
         signal: abort.signal,
-        body: JSON.stringify({ action, provider: id, model, base, key, admin, reuse: !key && reusable }),
+        body: JSON.stringify({ action, provider: id, model, base, key, admin, briefing, reuse: !key && reusable }),
       });
       const data = await response.json() as {error:string;models:string[]};
       if (!response.ok) {
@@ -185,6 +188,23 @@ function SettingsDialog({ status, close }: { status: Status; close: () => void }
               </label>
             </>
           )}
+          <label>
+            {t('브리핑 작성 언어')}
+            <select
+              value={briefing}
+              aria-describedby="ai-briefing-help"
+              onChange={(e) => setBriefing(e.target.value as BriefingLanguage)}
+            >
+              {briefingLanguages.map((code) => (
+                <option key={code} value={code} lang={code}>
+                  {languages[code]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p id="ai-briefing-help">
+            {t('AI가 브리핑을 쓰는 언어예요. 다른 언어로 읽으면 번역 요청이 추가돼요. 바꾸면 현재 소식을 다시 정리해요.')}
+          </p>
           {status.remote && (
             <label>
               {t('관리자 키')} · ai-admin.key

@@ -71,7 +71,12 @@ export async function generate(
   const messages = [{ role: 'user', content: text }];
   let value: unknown;
   if (provider === 'anthropic') {
-    const result = await request(base + '/messages', config, signal, { model, max_tokens: 8192, messages });
+    const result = await request(base + '/messages', config, signal, {
+      model,
+      // Grouping a full news cycle, including any thinking, does not fit in 8192.
+      max_tokens: 32000,
+      messages,
+    });
     value = Array.isArray(result?.content)
       ? result.content.find((item: { type: string }) => item?.type === 'text')?.text
       : null;

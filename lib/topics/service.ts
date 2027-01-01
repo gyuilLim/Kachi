@@ -1,5 +1,6 @@
 import { getSqlite } from '../pigeon/local-database.ts';
 import { ProcessFailure } from '../research/process-error.ts';
+import { briefingKey, briefingLanguage } from '../i18n/briefing.ts';
 import { digest } from '../issues/sources.ts';
 import { curateTopic } from './curation.ts';
 import { fetchTopicSource, pendingTopicSources } from './sources.ts';
@@ -14,19 +15,27 @@ export class TopicsService {
   private attempted = new Map<string, number>();
   private timer: ReturnType<typeof setInterval> | undefined;
   private stopped = false;
+  private language = briefingLanguage();
   private fetcher: typeof fetchTopicSource;
   private curator: typeof curateTopic;
   constructor(fetcher = fetchTopicSource, curator = curateTopic) { this.fetcher = fetcher; this.curator = curator; }
   private snapshot(topic: Topic): Snapshot | null {
-    const row = getSqlite().prepare('SELECT data FROM github_cache WHERE key=?').get('topics:feed:' + topic.id);
+    const row = getSqlite().prepare('SELECT data FROM github_cache WHERE key=?').get(briefingKey('topics:feed:' + topic.id, this.language));
     try { const saved = row ? JSON.parse(String(row.data)) as Snapshot : null; return saved?.revision === revision(topic) ? saved : null; } catch { return null; }
   }
   get(id: string, refresh = false): TopicFeed {
+    this.syncLanguage();
     const topic = getTopic(id), saved = this.snapshot(topic), last = this.attempted.get(id) || (saved ? Date.parse(saved.checkedAt) : 0);
     if (process.env.KACHI_DISABLE_BACKGROUND !== '1' && !this.stopped && !this.tasks.has(id) && Date.now() - last >= (refresh ? 60_000 : 900_000)) {
       this.queue.set(id, topic); this.pump();
     }
     return { topic, items: saved?.items || [], sources: saved?.sources || pendingTopicSources(topic), checkedAt: saved?.checkedAt || null, candidateCount: saved?.candidateCount || 0, error: saved?.error || null, collecting: this.tasks.has(id) && !this.tasks.get(id)!.curating, curating: !!this.tasks.get(id)?.curating, queued: this.queue.has(id) };
+  }
+  // Work for the previous language is obsolete; the next read starts in the new one.
+  private syncLanguage() {
+    if (this.language === briefingLanguage()) return;
+    for (const task of this.tasks.values()) task.abort.abort();
+    this.queue.clear(); this.attempted.clear(); this.language = briefingLanguage();
   }
   private pump() {
     while (!this.stopped && this.tasks.size < 2 && this.queue.size) {
@@ -52,7 +61,7 @@ export class TopicsService {
       try {
         const task = this.tasks.get(topic.id); if (task) task.curating = true;
         if (!candidates.length) items = [];
-        else if (previous?.fingerprint !== fingerprint || previous.error) items = await this.curator(topic, candidates, signal);
+        else if (previous?.fingerprint !== fingerprint || previous.error) items = await this.curator(topic, candidates, signal, this.language);
       } catch (failure) { error = failure instanceof ProcessFailure ? failure.code : 'invalid-output'; }
     }
     if (signal.aborted || this.stopped) return;
@@ -60,7 +69,7 @@ export class TopicsService {
     try { if (revision(getTopic(topic.id)) !== revision(topic)) return; } catch { return; }
     const checkedAt = new Date().toISOString();
     const data: Snapshot = { revision: revision(topic), fingerprint, checkedAt, sources, candidateCount: candidates.length, items, error };
-    getSqlite().prepare('INSERT OR REPLACE INTO github_cache(key,data,updated_at) VALUES(?,?,?)').run('topics:feed:' + topic.id, JSON.stringify(data), checkedAt);
+    getSqlite().prepare('INSERT OR REPLACE INTO github_cache(key,data,updated_at) VALUES(?,?,?)').run(briefingKey('topics:feed:' + topic.id, this.language), JSON.stringify(data), checkedAt);
   }
   invalidate(id: string) { this.tasks.get(id)?.abort.abort(); this.queue.delete(id); this.attempted.delete(id); }
   start() { const check = () => { if (!this.stopped) for (const topic of listTopics()) this.get(topic.id); }; check(); this.timer = setInterval(check, 900_000); this.timer.unref(); }

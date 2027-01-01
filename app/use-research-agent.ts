@@ -79,7 +79,7 @@ export function useResearchAgent(repo: string) {
         return () => { disposed = true; clearTimeout(timer); agentRef.current?.abortRun(); document.removeEventListener('visibilitychange', visible); };
     }, [repo, revision]);
     useEffect(() => {
-        if (getLanguage() === 'ko' || !state) return;
+        if (!state) return;
         const abort = new AbortController(); let timer: ReturnType<typeof setTimeout>;
         async function localized() {
             try {

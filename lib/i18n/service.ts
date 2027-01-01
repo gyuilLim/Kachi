@@ -1,5 +1,6 @@
 import { languages, languageOf } from './languages.ts';
 import { message } from './catalog.ts';
+import { briefingLanguage } from './briefing.ts';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { structured } from '../ai/structured.ts';
@@ -21,7 +22,7 @@ export function validateTranslation(input: unknown, entries: Entry[], language: 
   if (output.translations.length !== expected.size || new Set(output.translations.map(item => item.id)).size !== expected.size) throw new Error('Incomplete translation');
   const result = new Map<string, Translation>();
   for (const entry of output.translations) {
-    if (!expected.has(entry.id) || (['zh-CN','zh-TW','ja'].includes(language) ? /[가-힣]/u.test(entry.text) : needsEnglish(entry.text))) throw new Error('Invalid translation');
+    if (!expected.has(entry.id) || (language === 'ko' ? false : ['zh-CN','zh-TW','ja'].includes(language) ? /[가-힣]/u.test(entry.text) : needsEnglish(entry.text))) throw new Error('Invalid translation');
     const phrases: string[] = [];
     for (const phrase of new Set(entry.phrases)) if (entry.text.includes(phrase) && [...phrases, phrase].reduce((n, p) => n + p.length, 0) <= entry.text.length * .4) phrases.push(phrase);
     result.set(entry.id, { text: entry.text, phrases });
@@ -40,8 +41,10 @@ export class ContentTranslations {
   private runner: Runner;
   constructor(runner: Runner = translate) { this.runner = runner; }
   annotate<T extends IllustratedItem>(input: T, language: Language, refresh = false): Omit<T, 'localization' | 'emphasis'> & IllustratedItem {
-    if (language === 'ko') return input;
-    const output = structuredClone(input), fields = contentFields(input), original: Record<string, string> = {}, highlights: Array<{ text: string; phrases: string[] }> = [];
+    const fields = contentFields(input);
+    // Briefings written in Korean, including older saved items, need nothing for Korean readers.
+    if (language === 'ko' && (briefingLanguage() === 'ko' || Object.values(fields).some(text => /[가-힣]/.test(text)))) return input;
+    const output = structuredClone(input), original: Record<string, string> = {}, highlights: Array<{ text: string; phrases: string[] }> = [];
     let pending = false, failed = false;
     for (const [path, text] of Object.entries(fields)) {
       if (!needsEnglish(text) && (language === 'en' || !/[a-zA-Z]/.test(text) || ['name','maker','origin','publisher','sourceName'].includes(path.split('.').at(-1)!))) continue;
@@ -61,6 +64,12 @@ export class ContentTranslations {
     // Korean ranges do not apply to translated prose. Translated phrases are checked
     // against the exact translated text before entering the existing highlighter.
     output.emphasis = { status: pending ? 'pending' : failed ? 'failed' : 'completed', texts: highlights };
+    // Text shown as written keeps its own highlights.
+    if (input.emphasis) {
+      const visible = new Set(Object.values(contentFields(output)));
+      output.emphasis.texts.push(...input.emphasis.texts.filter(entry => visible.has(entry.text)));
+      if (!Object.keys(original).length) output.emphasis.status = input.emphasis.status;
+    }
     this.schedule(); return output;
   }
   prioritize(input: object, language: Language) {
@@ -112,7 +121,7 @@ export function localizeFeed<T extends { items?: IllustratedItem[]; projects?: I
   const focus = new URL(request.url).searchParams.get('focus');
   const original = (feed[key] || []) as Array<IllustratedItem & { id?: string; fullName?: string }>;
   const first = original.find(item => item.id === focus || item.fullName === focus) || original[0];
-  if (language !== 'ko' && first) contentTranslations().prioritize(first, language);
+  if (language !== briefingLanguage() && first) contentTranslations().prioritize(first, language);
   const metadataInput = { ...feed }; delete metadataInput.items; delete metadataInput.projects;
   const metadata = contentTranslations().annotate({ ...metadataInput, localization: undefined }, language, refresh);
   return { ...feed, ...metadata, [key]: items, localizationPending: items.filter(item => item.localization?.status === 'pending').length, localizationFailed: items.filter(item => item.localization?.status === 'failed').length };

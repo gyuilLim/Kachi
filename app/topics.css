@@ -39,3 +39,7 @@
   .cp-topic-dialog footer .cp-topic-delete { flex-basis:100%; margin-right:0; }
   .cp-topic-dialog footer .cp-button-primary { flex:1; }
 }
+.cp-repo-impact { display:inline-block; padding:1px 8px; border:1px solid var(--cp-line-strong); border-radius:4px; font-size:.75rem; font-weight:600; white-space:nowrap; }
+.cp-repo-impact:is([data-impact="breaking"],[data-impact="security"]) { color:var(--cp-accent-ink); background:var(--cp-selected); border-color:currentColor; }
+.cp-repo-caveat { padding:12px 16px; background:var(--cp-selected); border-radius:8px; }
+.cp-repo-caveat>h3 { margin-top:0; }

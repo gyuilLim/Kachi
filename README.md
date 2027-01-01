@@ -92,6 +92,7 @@ Topics live in your local database and update while your server is running. Add 
 | AI Briefing | Experiments, research, incidents, and developments worth discussing |
 | News Briefing | Korea and world news, with related reports grouped and linked |
 | My Topics | Your own interests, keywords, focus, and selected source types |
+| Followed Repos | What changed in new releases and commits of repositories you choose |
 
 <details>
 <summary>Model Updates, AI Briefing, and News Briefing screenshots</summary>

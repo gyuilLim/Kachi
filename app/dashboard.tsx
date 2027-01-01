@@ -4,7 +4,7 @@ import {Demo, savedDemo} from './demo';
 import type {Status} from '@/lib/ai/providers';
 import { t, tNode } from '@/lib/i18n/ui';
 import { useEffect, useState } from 'react';
-import { Bird, GitFork as Github, Globe2, Newspaper, Sparkles, Star, SlidersHorizontal } from 'lucide-react';
+import { Bird, GitFork as Github, Globe2, Newspaper, Sparkles, Star, SlidersHorizontal, BellPlus } from 'lucide-react';
 import SavedBriefing from './saved-briefing';
 import { SavedProvider, useSaved } from './saved-context';
 import GithubBriefing from './github-briefing';
@@ -12,9 +12,10 @@ import ModelsBriefing from './models-briefing';
 import IssuesBriefing from './issues-briefing';
 import NewsBriefing from './news-briefing';
 import TopicsBriefing from './topics-briefing';
+import ReposBriefing from './repos-briefing';
 import { LanguageControl, LanguageProvider, useLanguage } from './i18n-context';
-const paths = { github: '/', models: '/models', issues: '/issues', news: '/news', topics: '/topics', saved: '/saved' } as const;
-const titles = { github: 'GitHub Trending', models: 'Model Updates', issues: 'AI Briefing', news: 'News Briefing', topics: '관심 분야', saved: '스크랩' } as const;
+const paths = { github: '/', models: '/models', issues: '/issues', news: '/news', topics: '/topics', repos: '/repos', saved: '/saved' } as const;
+const titles = { github: 'GitHub Trending', models: 'Model Updates', issues: 'AI Briefing', news: 'News Briefing', topics: '관심 분야', repos: '관심 저장소', saved: '스크랩' } as const;
 type View = keyof typeof paths;
 const currentView = (): View => (Object.keys(paths) as View[]).find(view => paths[view] === window.location.pathname) || 'github';
 export default function Dashboard() {
@@ -56,6 +57,7 @@ function DashboardContent({status}:{status:Status}) {
         <a href="/issues" onClick={event => navigate('issues', event)} aria-current={view === 'issues' ? 'page' : undefined}><Newspaper size={16}/><span>{t('AI Briefing')}</span></a>
         <a href="/news" onClick={event => navigate('news', event)} aria-current={view === 'news' ? 'page' : undefined}><Globe2 size={16}/><span>{t('News Briefing')}</span></a>
         <a href="/topics" onClick={event => navigate('topics', event)} aria-current={view === 'topics' ? 'page' : undefined}><SlidersHorizontal size={16}/><span>{t('관심 분야')}</span></a>
+        <a href="/repos" onClick={event => navigate('repos', event)} aria-current={view === 'repos' ? 'page' : undefined}><BellPlus size={16}/><span>{t('관심 저장소')}</span></a>
 
       </nav>
       <LanguageControl />
@@ -63,7 +65,7 @@ function DashboardContent({status}:{status:Status}) {
       <a className="cp-saved-link" href="/saved" onClick={event => navigate('saved', event)} aria-current={view === 'saved' ? 'page' : undefined} aria-label={t("스크랩{0}", (saved.ready||status.demo) ? t(" {0}개", count) : '')}><Star size={17} aria-hidden="true"/><span>{t("스크랩")}</span>{tNode(count > 0 && <small>{tNode(count)}</small>)}</a>
     </header>
     <main id="main" className="main-content" tabIndex={-1}>
-      {status.demo && !['remote','ports'].includes(view) ? <Demo status={status} view={view} label={titles[view]} ids={ids} update={update}/> : tNode(view === 'saved' ? <SavedBriefing /> : view === 'models' ? <ModelsBriefing /> : view === 'issues' ? <IssuesBriefing /> : view === 'news' ? <NewsBriefing /> : view === 'topics' ? <TopicsBriefing /> : <GithubBriefing />)}
+      {status.demo && !['remote','ports'].includes(view) ? <Demo status={status} view={view} label={titles[view]} ids={ids} update={update}/> : tNode(view === 'saved' ? <SavedBriefing /> : view === 'models' ? <ModelsBriefing /> : view === 'issues' ? <IssuesBriefing /> : view === 'news' ? <NewsBriefing /> : view === 'topics' ? <TopicsBriefing /> : view === 'repos' ? <ReposBriefing /> : <GithubBriefing />)}
     </main>
   </div>;
 }

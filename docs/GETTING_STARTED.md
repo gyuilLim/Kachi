@@ -69,6 +69,16 @@ While the server runs, topics check for updates every 15 minutes and select up t
 
 Topic names, focus, keywords, and collected public evidence are supplied to your selected provider for curation. Source material is treated as data, with no tools or user-authored code executed. This feature is configured inside Kachi and does not require an agent skill. Optional last30days research remains a separate feature for GitHub projects.
 
+## Follow repositories
+
+1. Open **Followed Repos** and select **Follow a repo**.
+2. Enter an address such as `https://github.com/caddyserver/caddy`, or just `caddyserver/caddy`.
+3. Releases are always summarized. Optionally include a daily summary of new commits, or pre-releases such as betas and release candidates.
+
+Each update says what changed, lists the key changes and shows what the release notes ask you to check before upgrading. Breaking changes and security fixes are marked. Summaries use only the release notes or commit messages, so check the linked source before a risky upgrade.
+
+You can follow up to 20 public repositories. Kachi checks GitHub's public Atom feeds every hour. This needs no GitHub token and does not use the API rate limit. The first check summarizes the 3 latest releases, with one model request each. After that, only new or edited releases are summarized, plus at most one commit summary a day, covering up to the 20 newest commits. Email addresses are removed from the text before it is sent to your provider. Unfollowing a repository keeps the updates in **Saved**.
+
 ## Choose a port
 
 3000 is the default, not a required port. To use another:

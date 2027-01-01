@@ -15,6 +15,9 @@ import { GET as getNews, POST as refreshNews } from '../app/api/news/route.ts';
 import { GET as getTopics, POST as createTopic, PATCH as editTopic, DELETE as removeTopic } from '../app/api/topics/route.ts';
 import { GET as getTopicFeed, POST as refreshTopicFeed } from '../app/api/topics/feed/route.ts';
 import { topicsService, shutdownTopics } from '../lib/topics/service.ts';
+import { GET as getRepos, POST as followRepo, PATCH as editRepo, DELETE as unfollowRepo } from '../app/api/repos/route.ts';
+import { POST as refreshRepos } from '../app/api/repos/refresh/route.ts';
+import { reposService, shutdownRepos } from '../lib/repos/service.ts';
 import { GET as getSaved, POST as saveItem, DELETE as removeSaved } from '../app/api/saved/route.ts';
 import { GET as getImage } from '../app/api/image/route.ts';
 import { GET as getResearch, POST as startResearch } from '../app/api/research/route.ts';
@@ -40,7 +43,7 @@ const container = host==='0.0.0.0' && process.env.KACHI_CONTAINER==='1' && args.
 if (!container && (!isIP(host) || !addresses.has(host))) throw new Error('Choose a local interface IP with --host or KACHI_HOST.');
 const allowedHosts = [host.includes(':') ? `[${host}]` : host];
 const production = args.includes('--production');
-const pages = new Set(['/', '/models', '/issues', '/news', '/topics', '/saved']);
+const pages = new Set(['/', '/models', '/issues', '/news', '/topics', '/repos', '/saved']);
 const routes: Record<string, Partial<Record<string, (request: Request) => Promise<Response>>>> = {
   '/api/github': { GET: getGithub, POST: refreshGithub },
   '/api/models': { GET: getModels, POST: refreshModels },
@@ -48,6 +51,8 @@ const routes: Record<string, Partial<Record<string, (request: Request) => Promis
   '/api/news': { GET: getNews, POST: refreshNews },
   '/api/topics': { GET: getTopics, POST: createTopic, PATCH: editTopic, DELETE: removeTopic },
   '/api/topics/feed': { GET: getTopicFeed, POST: refreshTopicFeed },
+  '/api/repos': { GET: getRepos, POST: followRepo, PATCH: editRepo, DELETE: unfollowRepo },
+  '/api/repos/refresh': { POST: refreshRepos },
   '/api/saved': { GET: getSaved, POST: saveItem, DELETE: removeSaved },
   '/api/image': { GET: getImage },
   '/api/research': { GET: getResearch, POST: startResearch },
@@ -55,7 +60,7 @@ const routes: Record<string, Partial<Record<string, (request: Request) => Promis
 };
 getSqlite(); researchService();
 routes['/api/ai'] = configureAI(host,container,()=>{
-if (process.env.KACHI_DISABLE_BACKGROUND !== '1') { modelsFeed().start(); issuesFeed().start(); newsFeed().start(); topicsService().start(); }
+if (process.env.KACHI_DISABLE_BACKGROUND !== '1') { modelsFeed().start(); issuesFeed().start(); newsFeed().start(); topicsService().start(); reposService().start(); }
 });
 let vite: ViteDevServer | undefined;
 const mime: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
@@ -109,6 +114,6 @@ server.listen(port, host, () => console.log(`Kachi  http://${allowedHosts[0]}:${
 let stopping = false;
 for (const signal of ['SIGINT', 'SIGTERM'] as const) process.on(signal, async () => {
   if (stopping) return; stopping = true; server.close();
-  await Promise.all([shutdownContentTranslations(), shutdownResearch(), shutdownTranslations(), shutdownGithubReadmeBriefs(), shutdownModels(), shutdownIssues(), shutdownNews(), shutdownTopics(), shutdownHighlights(), shutdownImages()]);
+  await Promise.all([shutdownContentTranslations(), shutdownResearch(), shutdownTranslations(), shutdownGithubReadmeBriefs(), shutdownModels(), shutdownIssues(), shutdownNews(), shutdownTopics(), shutdownRepos(), shutdownHighlights(), shutdownImages()]);
   await vite?.close(); closeLocalDatabase(); process.exit(0);
 });

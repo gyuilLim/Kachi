@@ -61,6 +61,13 @@ const samples = [
     '로봇의 센서, 제어기, 시각화 도구 사이에서 메시지를 주고받을 수 있습니다. 관심 분야에 로봇공학을 추가하면 관련 연구와 프로젝트를 모아볼 수 있습니다.',
     'https://www.ros.org/',
   ],
+  [
+    'repos',
+    'Caddy',
+    '관심 저장소의 변경 사항 읽기',
+    '저장소를 추가하면 새 릴리스의 주요 변경 사항과 업그레이드 전에 확인할 점을 정리해요.',
+    'https://github.com/caddyserver/caddy/releases',
+  ],
 ].map(([section, name, title, text, url]) => ({ section, name, title, text, url }));
 export function savedDemo(): string[] {
   try {

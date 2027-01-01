@@ -3,17 +3,19 @@ import type { ModelNews } from '../models/types.ts';
 import type { AiIssue } from '../issues/types.ts';
 import type { NewsEvent } from '../news/types.ts';
 import type { TopicStory } from '../topics/types.ts';
+import type { RepoStory } from '../repos/types.ts';
 import type { IllustratedItem } from '../images/types.ts';
 import { restoreContent } from '../i18n/content.ts';
 
-export const savedLabels = { github: 'GitHub Trending', models: 'Model Updates', issues: 'AI Briefing', news: 'News Briefing', topics: '관심 분야' } as const;
+export const savedLabels = { github: 'GitHub Trending', models: 'Model Updates', issues: 'AI Briefing', news: 'News Briefing', topics: '관심 분야', repos: '관심 저장소' } as const;
 export type SavedKind = keyof typeof savedLabels;
 export type SaveInput =
   | { kind: 'github'; item: TrendingProject; period: TrendingPeriod }
   | { kind: 'models'; item: ModelNews }
   | { kind: 'issues'; item: AiIssue }
   | { kind: 'news'; item: NewsEvent }
-  | { kind: 'topics'; item: TopicStory };
+  | { kind: 'topics'; item: TopicStory }
+  | { kind: 'repos'; item: RepoStory };
 export interface SavedIndex extends IllustratedItem {
   id: string; kind: SavedKind; title: string; excerpt: string; sourceUrl: string; savedAt: string;
 }
@@ -30,6 +32,7 @@ export function savedPreview(input: SaveInput): Omit<SavedIndex, 'id' | 'savedAt
     case 'issues': return { ...media, kind: input.kind, title: input.item.title, excerpt: input.item.summary, sourceUrl: input.item.reports[0]?.url || '' };
     case 'news': return { ...media, kind: input.kind, title: input.item.title, excerpt: input.item.summary.text, sourceUrl: input.item.reports[0]?.url || '' };
     case 'topics': return { ...media, kind: input.kind, title: input.item.title, excerpt: input.item.summary, sourceUrl: input.item.sources[0]?.url || '' };
+    case 'repos': return { ...media, kind: input.kind, title: input.item.name, excerpt: input.item.summary, sourceUrl: input.item.sources[0]?.url || '' };
   }
 }
 

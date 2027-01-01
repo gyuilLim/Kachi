@@ -12,8 +12,8 @@
 </p>
 
 <p align="center"><b>GitHub Trending, actually explained.</b><br />Follow your interests. Bring your own AI.</p>
-<p align="center">English · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.tr.md">Türkçe</a></p>
-<p align="center"><a href="#quick-start">Quick start</a> · <a href="#see-it-in-action">Demo</a> · <a href="CONTRIBUTING.md">Contribute</a> · <a href="docs/GETTING_STARTED.md">User guide</a> · <a href="docs/GETTING_STARTED.md#troubleshooting">Troubleshooting</a></p>
+<p align="center">English · <a href="docs/i18n/README.zh-CN.md">简体中文</a> · <a href="docs/i18n/README.zh-TW.md">繁體中文</a> · <a href="docs/i18n/README.ja.md">日本語</a> · <a href="docs/i18n/README.fr.md">Français</a> · <a href="docs/i18n/README.ko.md">한국어</a> · <a href="docs/i18n/README.es.md">Español</a> · <a href="docs/i18n/README.de.md">Deutsch</a> · <a href="docs/i18n/README.pt.md">Português</a> · <a href="docs/i18n/README.tr.md">Türkçe</a></p>
+<p align="center"><a href="#quick-start">Quick start</a> · <a href="#see-it-in-action">Demo</a> · <a href=".github/CONTRIBUTING.md">Contribute</a> · <a href="docs/GETTING_STARTED.md">User guide</a> · <a href="docs/GETTING_STARTED.md#troubleshooting">Troubleshooting</a></p>
 
 Kachi reads a project's README and explains what it does, when to use it and what you need to run it. Check the source behind each claim and star the projects you want to revisit.
 
@@ -141,7 +141,7 @@ No environment file is required. To customize defaults, copy `.env.example` to `
 
 The language selector overrides the build default for each browser. All 10 languages use the same saved collection. Back up the data directory to retain your saved items; it is not part of the repository.
 
-Kachi is a single trusted workspace, not a public multi-user service. For access from your other devices, use a trusted private network and explicitly bind to that interface's IP with `--host`. See [SECURITY.md](SECURITY.md).
+Kachi is a single trusted workspace, not a public multi-user service. For access from your other devices, use a trusted private network and explicitly bind to that interface's IP with `--host`. See [SECURITY.md](.github/SECURITY.md).
 
 ### Optional community research
 
@@ -169,7 +169,7 @@ The tests use isolated temporary databases and fake model responses; they do not
 
 ## Scope and contributions
 
-[Contributing guide](CONTRIBUTING.md) · [Report a bug or request a feature](https://github.com/gyuilLim/Kachi/issues/new/choose) · [Changelog](CHANGELOG.md)
+[Contributing guide](.github/CONTRIBUTING.md) · [Report a bug or request a feature](https://github.com/gyuilLim/Kachi/issues/new/choose) · [Changelog](docs/CHANGELOG.md)
 
 The public edition includes four built-in briefing feeds, custom topics, and saved items. Reports about broken feeds, unclear explanations, installation problems, and mobile reading are useful. Include the affected section, source URL, and steps to reproduce. Do not include account credentials or private local data.
 

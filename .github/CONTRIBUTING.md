@@ -30,6 +30,6 @@ npm run build
 npm audit
 ```
 
-Open a pull request against `main`. Describe how to reproduce the change, link the issue and list what you tested. For visual changes, include before and after screenshots when useful. See the [setup guide](docs/GETTING_STARTED.md) for provider and Docker details.
+Open a pull request against `main`. Describe how to reproduce the change, link the issue and list what you tested. For visual changes, include before and after screenshots when useful. See the [setup guide](../docs/GETTING_STARTED.md) for provider and Docker details.
 
-Kachi code uses the [MIT License](LICENSE). Keep existing third-party notices and update [attribution](docs/THIRD_PARTY_NOTICES.md) when dependencies or bundled material change.
+Kachi code uses the [MIT License](../LICENSE). Keep existing third-party notices and update [attribution](../docs/THIRD_PARTY_NOTICES.md) when dependencies or bundled material change.

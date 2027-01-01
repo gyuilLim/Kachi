@@ -1,27 +1,27 @@
 # 까치 · Kachi
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Français](README.fr.md) · 한국어 · [Español](README.es.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Türkçe](README.tr.md)
+[English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Français](README.fr.md) · 한국어 · [Español](README.es.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Türkçe](README.tr.md)
 
-[빠른 시작](#빠른-시작) · [사용 안내서](docs/GETTING_STARTED.ko.md) · [문제 해결](docs/GETTING_STARTED.ko.md#문제-해결)
+[빠른 시작](#빠른-시작) · [사용 안내서](../GETTING_STARTED.ko.md) · [문제 해결](../GETTING_STARTED.ko.md#문제-해결)
 
-![까치 표지](docs/assets/kachi-cover.png)
+![까치 표지](../assets/kachi-cover.png)
 
 <p align="center">
   <a href="https://github.com/gyuilLim/Kachi/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/gyuilLim/Kachi?style=flat-square" /></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/gyuilLim/Kachi?style=flat-square" /></a>
+  <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/github/license/gyuilLim/Kachi?style=flat-square" /></a>
   <a href="https://github.com/gyuilLim/Kachi/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/gyuilLim/Kachi/ci.yml?branch=main&amp;label=CI&amp;style=flat-square" /></a>
   <a href="https://github.com/gyuilLim/Kachi/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/gyuilLim/Kachi?style=flat-square" /></a>
-  <a href="compose.yaml"><img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square" /></a>
-  <a href="README.md"><img alt="10 languages" src="https://img.shields.io/badge/languages-10-A42248?style=flat-square" /></a>
+  <a href="../../compose.yaml"><img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square" /></a>
+  <a href="../../README.md"><img alt="10 languages" src="https://img.shields.io/badge/languages-10-A42248?style=flat-square" /></a>
 </p>
 
 까치는 GitHub Trending 프로젝트의 README를 읽고 **어떤 도구인지, 언제 쓰는지, 실행에 무엇이 필요한지** 정리합니다. 근거를 확인하고 별표를 눌러 저장하세요. 내 컴퓨터에서 새 모델과 뉴스, 관심 분야도 함께 받아볼 수 있습니다.
 
 ## 실제 사용 화면
 
-[![까치 영어판 실제 사용 데모](docs/assets/kachi-demo-en.gif)](docs/assets/kachi-demo-en.mp4)
+[![까치 영어판 실제 사용 데모](../assets/kachi-demo-en.gif)](../assets/kachi-demo-en.mp4)
 
-공개 예시에는 실제 영어 UI와 영어 설명을 사용했습니다. 데모의 저장 목록은 개인 저장 항목과 분리한 작업 공간입니다. [무음 MP4 보기](docs/assets/kachi-demo-en.mp4).
+공개 예시에는 실제 영어 UI와 영어 설명을 사용했습니다. 데모의 저장 목록은 개인 저장 항목과 분리한 작업 공간입니다. [무음 MP4 보기](../assets/kachi-demo-en.mp4).
 
 ## 무엇을 할 수 있나요?
 
@@ -32,15 +32,15 @@
 - **News Briefing:** 한국·세계 뉴스를 사건별로 묶고 근거 기사를 연결합니다.
 - **스크랩:** 별표로 저장한 설명·강조·출처를 따로 모아 읽습니다. 피드 갱신 뒤에도 저장본은 유지됩니다.
 
-![까치 프로젝트 읽기 화면](docs/assets/kachi-github-en.png)
+![까치 프로젝트 읽기 화면](../assets/kachi-github-en.png)
 
 ## 내 관심 분야를 브리핑으로
 
 **My Topics(관심 분야)**에서 이름과 키워드를 입력하고 어떤 소식을 받고 싶은지 적으세요. 예를 들어 로보틱스의 실제 제품·연구 동향이나 기후·에너지의 정책·기술 변화를 추적할 수 있습니다. 수집할 출처는 뉴스·논문·GitHub 중 고릅니다.
 
-![관심 분야 설정 영어 화면](docs/assets/kachi-topics-en.png)
+![관심 분야 설정 영어 화면](../assets/kachi-topics-en.png)
 
-주제는 최대 8개, 키워드는 주제당 최대 4개까지 등록할 수 있습니다. 서버가 켜져 있으면 자동으로 갱신하며, 각 주제에서도 번역·핵심 강조·출처 확인·스크랩을 사용합니다. 설정과 결과는 로컬에 보관합니다. 초기 수집기는 Google 뉴스 제목·arXiv 초록·GitHub 저장소 설명을 사용하고, 전문이나 README 전체를 읽은 것처럼 설명하지 않습니다. [관심 분야 등록 안내 →](docs/GETTING_STARTED.ko.md#관심-분야-추가)
+주제는 최대 8개, 키워드는 주제당 최대 4개까지 등록할 수 있습니다. 서버가 켜져 있으면 자동으로 갱신하며, 각 주제에서도 번역·핵심 강조·출처 확인·스크랩을 사용합니다. 설정과 결과는 로컬에 보관합니다. 초기 수집기는 Google 뉴스 제목·arXiv 초록·GitHub 저장소 설명을 사용하고, 전문이나 README 전체를 읽은 것처럼 설명하지 않습니다. [관심 분야 등록 안내 →](../GETTING_STARTED.ko.md#관심-분야-추가)
 
 ## 10개 언어 지원
 
@@ -83,7 +83,7 @@ GitHub 프로젝트를 선택해 설명과 출처를 읽고 **☆**로 저장하
 
 3000은 변경할 수 있는 기본 포트입니다. 이미 사용 중이면 `npm start -- --port 3001`로 실행하고 터미널에 표시된 주소로 접속하세요.
 
-[첫 실행·업데이트·백업·다른 기기 접속 안내 →](docs/GETTING_STARTED.ko.md)
+[첫 실행·업데이트·백업·다른 기기 접속 안내 →](../GETTING_STARTED.ko.md)
 
 ## 설정과 개발
 
@@ -95,9 +95,9 @@ GitHub 프로젝트를 선택해 설명과 출처를 읽고 **☆**로 저장하
 
 ## 실행 조건과 한계
 
-**AI 설정**에서 OpenAI, Claude, Gemini, DeepSeek, Qwen, OpenRouter, Ollama, LM Studio 또는 OpenAI 호환 서버를 연결할 수 있습니다. 제공자의 모델 ID를 입력하거나 로컬 모델 목록을 불러오세요. 연결 테스트와 자동 수집에 비용이 발생할 수 있습니다. 선택한 제공자에게 수집 자료와 관심 분야가 전달됩니다. API 키는 서버의 SQLite에 평문으로 보관하므로 데이터 폴더와 백업을 보호하세요. [연결 방법](docs/GETTING_STARTED.ko.md#ai-연결)
+**AI 설정**에서 OpenAI, Claude, Gemini, DeepSeek, Qwen, OpenRouter, Ollama, LM Studio 또는 OpenAI 호환 서버를 연결할 수 있습니다. 제공자의 모델 ID를 입력하거나 로컬 모델 목록을 불러오세요. 연결 테스트와 자동 수집에 비용이 발생할 수 있습니다. 선택한 제공자에게 수집 자료와 관심 분야가 전달됩니다. API 키는 서버의 SQLite에 평문으로 보관하므로 데이터 폴더와 백업을 보호하세요. [연결 방법](../GETTING_STARTED.ko.md#ai-연결)
 
-![Ollama를 선택한 AI 설정 화면](docs/assets/kachi-ai-settings-en.png)
+![Ollama를 선택한 AI 설정 화면](../assets/kachi-ai-settings-en.png)
 
 데이터와 스크랩은 로컬 SQLite에 보관하고 같은 인스턴스에 접속한 기기에서 공유합니다. 이미지 캐시는 정리될 수 있지만 저장한 본문과 원문 링크는 유지합니다.
 
@@ -105,8 +105,8 @@ AI 설명은 수집 자료의 정리이며 독립적인 사실 검증이 아닙�
 
 
 
-한 인스턴스는 신뢰할 수 있는 단일 작업 공간입니다. 공용 인터넷에 그대로 노출하지 말고, 개인 기기 간 접근에는 신뢰하는 사설 네트워크를 사용하세요. 자세한 설정·개발 검증은 [영문 README](README.md), 접근 범위는 [SECURITY.md](SECURITY.md)를 참고하세요.
+한 인스턴스는 신뢰할 수 있는 단일 작업 공간입니다. 공용 인터넷에 그대로 노출하지 말고, 개인 기기 간 접근에는 신뢰하는 사설 네트워크를 사용하세요. 자세한 설정·개발 검증은 [영문 README](../../README.md), 접근 범위는 [SECURITY.md](../../.github/SECURITY.md)를 참고하세요.
 
-[기여 가이드](CONTRIBUTING.md) · [변경 이력](CHANGELOG.md)
+[기여 가이드](../../.github/CONTRIBUTING.md) · [변경 이력](../CHANGELOG.md)
 
-까치 코드는 [MIT 라이선스](LICENSE)로 배포합니다. 의존성·화면 이미지의 권리는 [제3자 고지](docs/THIRD_PARTY_NOTICES.md)에 별도로 기록합니다.
+까치 코드는 [MIT 라이선스](../../LICENSE)로 배포합니다. 의존성·화면 이미지의 권리는 [제3자 고지](../THIRD_PARTY_NOTICES.md)에 별도로 기록합니다.

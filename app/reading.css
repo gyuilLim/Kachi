@@ -1,4 +1,4 @@
-/* Shared editorial reading surface. References and adaptations: DESIGN.md. */
+/* Shared editorial reading surface. References and adaptations: docs/DESIGN.md. */
 .reading-workspace {
   /* Screen approximations inspired by Pantone COY 2023–2026, not calibrated swatches. */
   --cp-cloud:#f0eee9; --cp-mocha:#a47864; --cp-peach:#ffbe98; --cp-magenta:#bb2649;

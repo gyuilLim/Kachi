@@ -90,7 +90,7 @@ npm start -- --host YOUR_PRIVATE_INTERFACE_IP --port 3000
 
 Replace `YOUR_PRIVATE_INTERFACE_IP` with an IP assigned to that computer, for example its Tailscale address. Open the server's printed address from the other device. Both devices must be able to reach each other on that network. The server accepts a local interface IP, rather than a wildcard host.
 
-Kachi has one trusted workspace and no multi-user login. Keep access within your trusted private network. See [SECURITY.md](../SECURITY.md).
+Kachi has one trusted workspace and no multi-user login. Keep access within your trusted private network. See [SECURITY.md](../.github/SECURITY.md).
 
 ## Update
 

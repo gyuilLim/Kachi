@@ -1,6 +1,6 @@
 # 까치 사용 안내서
 
-[English](GETTING_STARTED.md) · [한국어](GETTING_STARTED.ko.md) · [README](../README.ko.md#빠른-시작)
+[English](GETTING_STARTED.md) · [한국어](GETTING_STARTED.ko.md) · [README](i18n/README.ko.md#빠른-시작)
 
 ## 준비물
 
@@ -42,7 +42,7 @@ npm start
 
 ### Docker Compose
 
-[Docker 설치 명령](../README.ko.md#docker-compose)을 사용하세요. Codex CLI와 선택 기능인 Python 커뮤니티 조사 도구는 포함되지 않습니다. 호스트의 로컬 모델에는 host.docker.internal을 사용합니다. Linux에서는 호스트의 루프백에만 바인딩된 모델 서버에 컨테이너가 접근할 수 없습니다. 이 경우 Node.js로 직접 실행하는 방법을 권장합니다. docker compose down으로 종료해도 데이터 볼륨이 유지됩니다.
+[Docker 설치 명령](i18n/README.ko.md#docker-compose)을 사용하세요. Codex CLI와 선택 기능인 Python 커뮤니티 조사 도구는 포함되지 않습니다. 호스트의 로컬 모델에는 host.docker.internal을 사용합니다. Linux에서는 호스트의 루프백에만 바인딩된 모델 서버에 컨테이너가 접근할 수 없습니다. 이 경우 Node.js로 직접 실행하는 방법을 권장합니다. docker compose down으로 종료해도 데이터 볼륨이 유지됩니다.
 
 ## 첫 브리핑 읽기
 
@@ -90,7 +90,7 @@ npm start -- --host YOUR_PRIVATE_INTERFACE_IP --port 3000
 
 `YOUR_PRIVATE_INTERFACE_IP`를 실행 컴퓨터에 할당된 실제 IP로 바꾸세요. Tailscale IP 등 해당 컴퓨터의 사설 네트워크 인터페이스 주소를 사용할 수 있습니다. 두 기기가 같은 네트워크에서 서로 접속할 수 있어야 하며, 다른 기기에서는 서버가 출력한 주소를 엽니다. 와일드카드 대신 실행 컴퓨터의 실제 인터페이스 IP를 지정합니다.
 
-까치는 신뢰하는 사용자를 위한 단일 작업 공간이며 별도의 다중 사용자 로그인이 없습니다. 접근 범위는 신뢰하는 사설 네트워크로 제한하세요. 자세한 내용은 [SECURITY.md](../SECURITY.md)를 참고하세요.
+까치는 신뢰하는 사용자를 위한 단일 작업 공간이며 별도의 다중 사용자 로그인이 없습니다. 접근 범위는 신뢰하는 사설 네트워크로 제한하세요. 자세한 내용은 [SECURITY.md](../.github/SECURITY.md)를 참고하세요.
 
 ## 업데이트
 
